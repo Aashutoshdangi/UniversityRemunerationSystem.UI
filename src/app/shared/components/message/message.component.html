@@ -1,0 +1,31 @@
+<!-- <h1 mat-dialog-title></h1> -->
+  <!-- <mat-icon *ngIf="data.status==0" color="warn">highlight_off</mat-icon>
+  <mat-icon *ngIf="data.status==1" color="success">check_circle</mat-icon>
+  <mat-icon *ngIf="data.status==2" color="info">info_outline</mat-icon>
+  
+  <mat-icon *ngIf="data.status==4" color="help">help_outline</mat-icon> -->
+  <!-- {{data.title}} -->
+  <div class="container-fluid"> <!--mat-dialog-content-->
+    <div class="row px-0" style="width: 100%;">
+      <div class="col-md-1 px-0 pt-0">
+        <mat-icon *ngIf="data.status==0" color="warn">highlight_off</mat-icon>      
+        <mat-icon *ngIf="data.status==1" color="success">task_alt</mat-icon>
+        <mat-icon *ngIf="data.status==2" color="info">info_outline</mat-icon>  
+        <mat-icon *ngIf="data.status==4" color="help">help_outline</mat-icon>
+      </div>
+      <div class="col-md-11 pt-1 pe-0 mx-0">
+        {{data.content}}
+      </div>
+    </div> 
+    <div class="row">
+      <div class="col-md-12 text-end">
+        <button mat-raised-button color="primary" [mat-dialog-close]="1" class="p-0 " >{{data.btnYesValue}}</button> <!--cdkFocusInitial :focus button-->
+        <button mat-raised-button [mat-dialog-close]="0" color="warn" ngClass="ms-2" *ngIf="data?.btnNoValue!=''" class="p-0">{{data.btnNoValue}}</button>
+      </div>
+    </div>       
+  </div>
+  <!-- <div mat-dialog-actions align="end" class="p-0">
+    <button mat-raised-button [mat-dialog-close]="0" color="warn" class="p-0 m-0  small">{{data.btnNoValue}}</button>
+    <button mat-raised-button color="primary" [mat-dialog-close]="1" class="p-0 small" cdkFocusInitial>{{data.btnYesValue}}</button>
+  </div> -->
+  

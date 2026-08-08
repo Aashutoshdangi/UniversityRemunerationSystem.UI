@@ -1,0 +1,14 @@
+.bundle_creation_button button{
+    margin-bottom: 20px;
+}
+.input_group_area{
+    background: #fff;
+    padding: 10px;
+    border: 1px solid #ebebeb;
+    border-radius: 10px;
+    margin: 10px;
+    margin-left: 11px;
+}
+.bundle_data{
+    margin-bottom: 40px;
+}

@@ -1,0 +1,27 @@
+/*Form Field Fix Width*/
+
+.width_1{
+    width: 120px;
+}
+.width_140{
+    width: 169px;
+}
+.width_135{
+    width: 135px;
+}
+
+
+.tblExamSub{
+    height: 250px;overflow-y: auto;
+}
+.tblExamSub::-webkit-scrollbar{
+    width: 5px;
+    border-radius: 5px;
+  }
+  .tblExamSub::-webkit-scrollbar-track {
+    background: white; 
+  }
+  .tblExamSub::-webkit-scrollbar-thumb {
+    background: lightseagreen;
+    border-radius: 5px;
+  }

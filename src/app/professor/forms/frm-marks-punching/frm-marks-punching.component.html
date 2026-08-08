@@ -1,0 +1,131 @@
+<div class="row px-5 mx-0 mt-4" style="width: 100%;justify-content: center;">    
+    <div class="col-md-7  me-5 mt-1 px-0 pb-3 border" style="height:270px;">
+        <h3 class="text-center bg-lsgreen py-0">
+            <mat-icon class="align-middle">card_giftcard</mat-icon>&nbsp;&nbsp; Marks Punching             
+        </h3>
+        <form [formGroup]="frmPunch">
+            <!-- <div class="input_group_area"> -->
+                <div class="row mx-2">
+                    <div class="col-md-4">                       
+                        <mat-form-field class="full-width">
+                            <mat-label>Exam</mat-label>
+                            <input type="text" [readonly]="true" matInput formControlName="ExamName" required >                           
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-3">                       
+                        <mat-form-field class="full-width">
+                            <mat-label>Paper Name</mat-label>
+                            <input type="text" [readonly]="true" matInput formControlName="ThPaperDesc" autocomplete="off" >                                            
+                        </mat-form-field>                                                    
+                    </div>
+                    <div class="col-md-3">  
+                        <mat-form-field class="full-width">
+                            <mat-label>Bundle No.</mat-label>
+                            <input type="text" [readonly]="true" matInput formControlName="BundleCode" required >                           
+                        </mat-form-field>                                              
+                    </div>
+                    <div class="col-md-2">              
+                        <mat-form-field class="full-width">
+                            <mat-label>Maximum Marks</mat-label>
+                            <input type="text" matInput formControlName="MaxMarks" [readonly]="true" required
+                                maxlength="10" >                       
+                        </mat-form-field>
+                    </div>
+                </div>
+            <!-- </div> -->
+            <!-- <div class="input_group_area"> -->
+                <div class="row mx-2">                                       
+                    <div class="col-md-4">
+                        <mat-form-field class="full-width">
+                            <mat-label>Roll No.</mat-label>
+                            <input type="text"  (keyup)="toUppper('RollNo')" matInput formControlName="RollNo" autocomplete="off" [autofocus]="true" maxlength="12" pattern="^[1-9][0-9]*$" autofocus><!--[A-Za-z0-9].-->                            
+                            <mat-error *ngIf="ctrl['RollNo'].touched && ctrl['RollNo'].hasError('required')">
+                                Required !!
+                            </mat-error>
+                            <mat-error *ngIf="ctrl['RollNo'].touched && ctrl['RollNo'].hasError('pattern')">
+                                Invalid !!
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>Obtained Marks</mat-label>
+                            <input type="text" matInput formControlName="ObtainedMarks"  pattern="^[A-Za-z0-9].*"  (keyup)="toUppper('ObtainedMarks')"
+                                autocomplete="off" maxlength="4" (keypress)="preventInvalidKey($event,'[A-Za-z0-9]')">
+                            <mat-error *ngIf="ctrl['ObtainedMarks'].touched && ctrl['ObtainedMarks'].hasError('required')">
+                                Required !!</mat-error>
+                                <mat-error *ngIf="ctrl['ObtainedMarks'].touched && ctrl['ObtainedMarks'].hasError('pattern')">
+                                    Invalid !!</mat-error>
+                            <mat-hint class="text-danger" *ngIf="number(ctrl['ObtainedMarks'].value)>number(ctrl['MaxMarks'].value)">
+                                Greater than Maximum Marks !!</mat-hint>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-2"></div>
+                    <div class="col-md-3 ps-4 pt-2">
+                        <div class="row text-center px-0">
+                            <div class="col-md-6">
+                                <button mat-raised-button (click)="Add()" color="lsgreen" class="w-100 px-1"
+                                    [disabled]="frmPunch.invalid||number(ctrl['ObtainedMarks'].value)>number(ctrl['MaxMarks'].value)||objPunch.IsSubmitted==true">Add</button>
+                            </div>
+                            <div class="col-md-6 px-1">
+                                <button type="button" mat-raised-button color="warn" (click)="clearForm()">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mx-2">
+                    <div class="col-md-12" [ngClass]="MsgStatus==0?'text-danger':'text-success'" >
+                        {{Message}}
+                    </div>
+                </div>
+            
+           
+        </form>
+        <div class="row px-5 border-top py-2 mx-0" [ngClass]="Message.length==0?'mt-5':'mt-4'" style="width: 100%;">         
+            <div class="col-md-12 text-end">
+                <button mat-raised-button color="primary" [disabled]="marksPunchDataSource.length<=0||objPunch.IsSubmitted==true" class="p-0 px-2 me-2" (click)="printReport()" >Print Marks</button>
+                <button mat-raised-button color="lsgreen" class="p-0 me-2" [disabled]="marksPunchDataSource.length<=0||objPunch.IsSubmitted==true" (click)="Save()" >Submit</button>
+                <button mat-raised-button color="warn" class="p-0 px-2" (click)="goBack()" >Go Back</button>
+            </div>           
+        </div>
+    </div>
+    
+    <div class="col-md-4 mt-1 px-0 border mx-0" style="height:550px;overflow-y:auto;">       
+            <table mat-table [dataSource]="marksPunchDataSource" style="width: 100%;" class="mobile_exam_data px-0 mx-0">                           
+                <!-- Sr.No -->
+                <ng-container matColumnDef="Sr.No." >
+                    <th mat-header-cell *matHeaderCellDef> Sr.No. </th>
+                    <td mat-cell *matCellDef="let element;let i=index"> {{i+1}} </td>
+                </ng-container>                 
+                <!-- RollNo -->
+                <ng-container matColumnDef="RollNo.">
+                    <th mat-header-cell *matHeaderCellDef> Roll No. </th>
+                    <td mat-cell *matCellDef="let element"> {{element.RollNo}} </td>
+                </ng-container>                                                       
+                <!-- Obtained Marks  -->
+                <ng-container matColumnDef="ObtainedMarks">
+                    <th mat-header-cell *matHeaderCellDef> Obtained Marks </th>
+                    <td mat-cell *matCellDef="let element"> {{element.ObtainedMarks}} </td>
+                </ng-container> 
+                 <!-- Delete  -->
+                <ng-container matColumnDef="Delete">
+                    <th mat-header-cell *matHeaderCellDef> Delete </th>
+                    <td mat-cell *matCellDef="let element">
+                        <button class="edit_pencil_icon" mat-icon-button (click)="Delete(element)">
+                            <mat-icon color="warn">delete_forever</mat-icon>
+                        </button>
+                    </td>
+                </ng-container>                   
+                <tr mat-header-row *matHeaderRowDef="grdColumns;sticky:true" style="height: 30px;background-color: aquamarine; font-weight: bold;" ></tr>
+                <tr mat-row *matRowDef="let row; columns: grdColumns;" style="height: 30px;" ></tr>                
+    
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell" colspan="6">No record found</td>
+                </tr>
+            </table>           
+    </div>        
+</div>
+<div class="row mt-2">
+    <div class="col-md-12">
+    </div>
+</div>

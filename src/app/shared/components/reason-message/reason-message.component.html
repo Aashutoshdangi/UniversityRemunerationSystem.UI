@@ -1,0 +1,38 @@
+<!-- <h2 mat-dialog-title>{{ data?.title || 'Confirmation' }}</h2>
+
+<mat-dialog-content>
+  <p>{{ data?.content }}</p>
+
+  <mat-form-field *ngIf="data?.showTextbox" appearance="fill" style="width: 100%;">
+    <mat-label>Enter Reason</mat-label>
+    <input matInput [(ngModel)]="reason" />
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">{{ data?.btnNoValue || 'Cancel' }}</button>
+  <button mat-button color="primary" (click)="onConfirm()">{{ data?.btnYesValue || 'OK' }}</button>
+</mat-dialog-actions> -->
+<h2 mat-dialog-title>{{ data?.title || 'Confirmation' }}</h2>
+
+<mat-dialog-content>
+  <p>{{ data?.content }}</p>
+
+  <mat-form-field *ngIf="data?.showTextbox" appearance="fill" style="width:100%;">
+    <mat-label>Enter Reason</mat-label>
+    <input matInput [(ngModel)]="reason" placeholder="Type your reason here" />
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <!-- <button mat-button color="primary" (click)="onConfirm()" 
+  [disabled]="data?.showTextbox && isReasonInvalid">
+  {{ data?.btnYesValue || 'OK' }}
+</button> -->
+  <button mat-button (click)="onCancel()">{{ data?.btnNoValue || 'Cancel' }}</button>
+  <button mat-button color="primary" (click)="onConfirm()">{{ data?.btnYesValue || 'OK' }}</button>
+  <!-- <button mat-button (click)="onCancel()">{{ data?.btnNoValue || 'Cancel' }}</button>
+  <button mat-button color="primary" (click)="onConfirm()">{{ data?.btnYesValue || 'OK' }}</button> -->
+</mat-dialog-actions>
+
+

@@ -1,0 +1,24 @@
+<div class="row bg-secondary text-white mx-0 py-1 text-center">
+    <div class="col-md-0">
+      <!-- <mat-icon style="font-size: 20px;">menu</mat-icon> -->
+    </div>
+    <div class="col-md-12">
+      <h3 class="my-0"> Action Menu</h3> 
+    </div>
+  </div>
+  <!-- <h3 class="text-center py-0 mb-0 border-bottom bg-secondary text-white"> Action Menu</h3> {{session.UnivName|titlecase}} -->
+  <nav>
+    <ul>
+      <!-- <li><a href="#" title="Nach Hause">Home</a></li> -->
+      <li  *ngFor="let obj of navLinks|filter:'userType':session.UserTypeID">
+        <input type="checkbox" class="headCbk" />
+        <a href="#">{{obj.heading}}</a>
+        <ul class="submenu">
+          <li class="sub" *ngFor="let menu of obj.childMenu|filter:'isActive':true">
+            <input type="checkbox" [routerLink]="menu.link" routerLinkActive="active" />
+            <a class="label">{{menu.label}}</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>

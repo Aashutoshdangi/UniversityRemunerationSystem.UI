@@ -1,0 +1,37 @@
+
+.title{
+    font-size: large;
+    
+    }
+
+.homeIcom:hover{
+    cursor: pointer;
+}
+
+.dashboard_bg_logo{
+    position: absolute;top: 0px;left: 0px;
+    background-repeat: no-repeat;
+    background-size:400px;
+    background-position:center;
+    /* filter:blur(2px); */
+    top: 40%;
+    height: 390px;
+    z-index: -1;
+   
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    opacity: 0.1;
+}
+/* .dashboard_bg_logo img{
+    width: 300px;
+    height: 300px;
+    opacity: 0.2;
+    margin: 0 auto;
+    display: table;
+} */
+
+.bg-secondary {
+    --bs-bg-opacity: 1;
+    background-color: rgb(40 55 68) !important;
+}

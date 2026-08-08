@@ -1,0 +1,43 @@
+  
+  .full-width {
+    width: 100%;
+  }
+  .mat-success{
+    background-color: lightseagreen;
+    color: white;
+  }
+
+
+  .login-form {
+    /* min-width: 100px;
+    max-width: 400px;    
+    padding: 2rem; */
+    background-color:lightcyan;
+    box-shadow: 0px 0px 4px 3px lightgray;
+    /* margin: 4% auto; */
+    padding: 4%;
+    border-radius: 5px;
+    /* box-shadow: 0px 0px 2px 2px lightblue; */
+  }
+  .hl{
+    font-size:large;
+    font-weight: bold;
+    text-align: center;
+    padding-bottom: 10px;
+    padding-top: 5px;
+  }
+  .mat-icon{
+    font-size: 23px !important;
+  }
+.center_img{
+  margin:0 auto;
+  display: table;
+  width: 240px;
+}
+.login_form_area{
+  padding-bottom: 30px;
+}
+[ng-reflect-disabled="false"]:hover{
+  background-color: #158f88;
+  color: white;
+}

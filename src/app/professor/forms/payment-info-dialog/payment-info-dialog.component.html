@@ -1,0 +1,39 @@
+
+<div class="row bg-lsgreen  pt-1" style="margin:-24px -24px 0px -24px;font-size: 16px;">
+    <div class="col-md-11 text-center " >
+        <!-- <mat-icon class="me-2">payments</mat-icon> -->
+        <span>Payment Details (Id = {{data.AllotmentNo}})</span>&nbsp;
+        
+    </div>
+    <div class="col-md-1">
+        <mat-icon color="warn" mat-dialog-close matTooltip="Close">close</mat-icon>
+    </div>
+</div>
+
+
+
+<!-- <h3  class="bg-lsgreen py-0 ps-3 text-center" style="margin:-24px -24px 0px -24px;font-size: 16px;">
+    <mat-icon class="me-2">payments</mat-icon>Payment Details (Id {{data.AllotmentNo}})
+</h3> -->
+<mat-dialog-content class="mat-typography pt-2">
+   <section >
+    <div class="row">
+        <div class="col-md-6">Payment Date : {{data.PaymentDate|date:'dd MMMM, yyyy'}}</div>
+        <div class="col-md-6">Payment Mode : {{data.PaymentMode}}</div>
+        <!-- <div class="col-md-3">Payment No. : {{data.PaymentNo}}</div> -->
+    </div>
+    <div class="row">
+        <div class="col-md-6">Payment No. : {{data.PaymentNo}}</div>
+        <div class="col-md-6">Amount : {{data.Amount |currency:'INR':'symbol-narrow'}}</div>       
+    </div>
+    <div class="row">
+        <div class="col-md-6">Bundle No. : {{data.BundleCode}}</div>             
+    </div>
+    <div class="row">
+        <div class="col-md-12">Remark : {{data.Remark}}</div>       
+    </div>
+   </section>
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="pb-2" style="min-height: 15px;" hidden>    
+    <button mat-raised-button [mat-dialog-close] color="warn">Close</button>
+</mat-dialog-actions>

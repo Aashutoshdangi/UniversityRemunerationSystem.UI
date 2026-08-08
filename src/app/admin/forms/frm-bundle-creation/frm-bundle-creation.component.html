@@ -1,0 +1,183 @@
+<div class="row" style="width: 100%;">
+    <div class="col-md-10 mx-auto mt-4 px-0 border" style="background-color: #FFFFFF;">
+        <h3 class="text-center bg-lsgreen py-0">
+            <mat-icon class="align-middle">card_giftcard</mat-icon>&nbsp;&nbsp; Bundle Creation
+        </h3>
+        <form [formGroup]="frmBundle">
+                <div class="row mx-2">
+                    <div class="col-md-4">
+                        <ng-multiselect-dropdown formControlName="ExamCD" [placeholder]="'-Select Exam-'" [settings]="ddlSearchSettings()"
+                            [data]="dropdownExamList" (onSelect)="ExamChange()" (onDeSelect)="ExamChange()" >                        
+                        </ng-multiselect-dropdown>
+                        <mat-error *ngIf="ctrl['ExamCD'].touched && ctrl['ExamCD'].hasError('required')">Required !!
+                        </mat-error>
+                    </div>                   
+                    <div class="col-md-4">
+                        <mat-form-field class="full-width">
+                            <mat-label>Subject</mat-label>
+                            <mat-select formControlName="SubjectDesc" (selectionChange)="onSubjectChange()">                               
+                                <mat-option *ngFor="let sub of dtSubject|filter:'ExamCD':ctrl['ExamCD'].value?.length>0?ctrl['ExamCD'].value[0].ExamCD:0"
+                                    [value]="sub.SubjectDesc">
+                                    {{sub.SubjectDesc}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="ctrl['SubjectDesc'].touched && ctrl['SubjectDesc'].hasError('required')">
+                                Required !!</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-4">
+                        <mat-form-field class="full-width">
+                            <mat-label>Paper Name</mat-label>
+                            <mat-select formControlName="SubCD" (selectionChange)="applyFilter($event.value)">
+                                <mat-option *ngFor="let item of dtThPaper |filter:'ExamCD':(ctrl['ExamCD'].value?.length>0?ctrl['ExamCD'].value[0].ExamCD:0)|filter:'SubjectDesc':ctrl['SubjectDesc'].value"
+                                    [value]="item.SubCD">
+                                    {{item.ThPaperDesc}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="ctrl['SubCD'].touched && ctrl['SubCD'].hasError('required')">Required !!
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+            <!-- </div> -->
+            <!-- <div class="input_group_area"> -->
+                <div class="row mx-2">
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>Ref Paper Code</mat-label>
+                            <input type="text" matInput formControlName="PaperCode" (blur)="toUppper('PaperCode')" autocomplete="off" maxlength="9" pattern="^[A-Za-z1-9].*">                            
+                            <mat-error *ngIf="ctrl['PaperCode'].touched && ctrl['PaperCode'].hasError('required')">
+                                Required !!
+                            </mat-error>
+                            <mat-error *ngIf="ctrl['PaperCode'].touched && ctrl['PaperCode'].hasError('pattern')">
+                                Invalid !!
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>Bundle {{session.IsBundleMannual==false?'Start Code':'No'}} </mat-label>
+                            <input type="text" matInput formControlName="BundleCode" (blur)="toUppper('BundleCode')" autocomplete="off" maxlength="15" pattern="^[A-Za-z1-9].*">                         
+                            <mat-error *ngIf="ctrl['BundleCode'].touched && ctrl['BundleCode'].hasError('required')">
+                                Required !!
+                            </mat-error>
+                            <mat-error *ngIf="ctrl['BundleCode'].touched && ctrl['BundleCode'].hasError('pattern')">
+                                Invalid !!
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-3" *ngIf="session.IsBundleMannual==false">
+                        <mat-form-field class="full-width" >
+                            <mat-label>Total No. Of Copies</mat-label>
+                            <input type="text" matInput formControlName="TotalNoOfCopies" [required]="session.IsBundleMannual==false" (keyup)="calculateBundle()" pattern="^(?!0.*$).*"
+                                autocomplete="off" maxlength="10" (keypress)="preventInvalidKey($event,'[0-9]')">
+                            <mat-error *ngIf="ctrl['TotalNoOfCopies'].touched && ctrl['TotalNoOfCopies'].hasError('required')">
+                                Required !!</mat-error>
+                                <mat-error *ngIf="ctrl['TotalNoOfCopies'].touched && ctrl['TotalNoOfCopies'].hasError('pattern')">
+                                    Invalid !!</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>No. Of Copies {{session.IsBundleMannual==false?'per Bundle':''}}</mat-label>
+                            <input type="text" matInput formControlName="NoOfCopiesInBundle" (keyup)="calculateBundle()" pattern="^[1-9].*"
+                                autocomplete="off" maxlength="4" (keypress)="preventInvalidKey($event,'[0-9]')">
+                            <mat-error *ngIf="ctrl['NoOfCopiesInBundle'].touched && ctrl['NoOfCopiesInBundle'].hasError('required')">
+                                Required !!</mat-error>
+                                <mat-error *ngIf="ctrl['NoOfCopiesInBundle'].touched && ctrl['NoOfCopiesInBundle'].hasError('pattern')">
+                                    Invalid !!</mat-error>
+                            <mat-error *ngIf="number(ctrl['NoOfCopiesInBundle'].value)>number(ctrl['TotalNoOfCopies'].value)">
+                                Must be less than Total No. Of Copies !!</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-3 pb-0"  *ngIf="session.IsBundleMannual==true">
+                        <div class="row px-0">
+                            <div class="col-md-7 text-end px-0">
+                                <button mat-raised-button (click)="SaveBundle()" color="lsgreen"  class="mb-2"
+                                    [disabled]="frmBundle.invalid||number(ctrl['NoOfCopiesInBundle'].value)>number(ctrl['TotalNoOfCopies'].value)">Save</button>
+                            </div>
+                            <div class="col-md-2">
+                                <button type="button" mat-raised-button color="warn"
+                                    (click)="clearForm()" class="mb-2" >Clear</button>
+                            </div>
+                        </div>                        
+                    </div>
+                </div>
+            <!-- </div> -->
+            <div class="row mx-0 pt-1 pb-0" *ngIf="session.IsBundleMannual==false">
+                <div class="col-md-9">
+                    <span *ngIf="totalBundle>0"> {{'Total No. Of bundle created : '+totalBundle}}</span>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="row ">                        
+                        <div class="col-md-6">
+                            <button mat-raised-button (click)="SaveBundle()" color="lsgreen" class="w-100 mb-2"
+                                [disabled]="frmBundle.invalid||number(ctrl['NoOfCopiesInBundle'].value)>number(ctrl['TotalNoOfCopies'].value)">Save</button>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="button" mat-raised-button color="warn"
+                                (click)="clearForm()" class="w-100 mb-2">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="row" [ngClass]="session.IsBundleMannual==false?'mt-3':'mt-4'" style="width: 100%;">
+    <div class="col-md-10 mx-auto px-0 border" >
+        <div class="table-responsive tbl-scroll" style="height: 340px;overflow-y: auto;">
+        <table mat-table [dataSource]="bundleDataSource" style="width: 100%;" class="mobile_exam_data">                           
+            <!-- Sr.No.-->
+            <ng-container matColumnDef="Sr.No." >
+                <th mat-header-cell *matHeaderCellDef> Sr.No. </th>
+                <td mat-cell width="10%" *matCellDef="let element;let i=index"> {{i+1}} </td>
+            </ng-container>    
+             <!-- PaperCode -->
+             <ng-container matColumnDef="PaperCode">
+                <th mat-header-cell *matHeaderCellDef> Paper Code </th>
+                <td mat-cell *matCellDef="let element"> {{element.PaperCode}} </td>
+            </ng-container>    
+            <!-- BundleCode -->
+            <ng-container matColumnDef="BundleCode">
+                <th mat-header-cell *matHeaderCellDef> Bundle Code </th>
+                <td mat-cell  *matCellDef="let element"> {{element.BundleCode}} </td>
+            </ng-container>                                    
+            <!-- NoOfCopiesInBundle -->
+            <ng-container matColumnDef="NoOfCopiesInBundle" >
+                <th mat-header-cell *matHeaderCellDef> No. Of Copies/Bundle </th>
+                <td mat-cell  *matCellDef="let element"> {{element.NoOfCopiesInBundle}} </td>
+            </ng-container>
+            <!-- TotalNoOfCopies -->
+            <ng-container matColumnDef="TotalNoOfCopies" *ngIf="this.session.IsBundleMannual==false">
+                <th mat-header-cell *matHeaderCellDef> Total No. Of Copies </th>
+                <td mat-cell  *matCellDef="let element"> {{element.TotalNoOfCopies}} </td>
+            </ng-container>
+            <!-- Status -->
+            <ng-container matColumnDef="Status">
+                <th mat-header-cell *matHeaderCellDef> Status </th>
+                <td width="20%" mat-cell *matCellDef="let element"> {{element.IsAlloted==true?'Alloted':'Not Alloted'}} </td>
+            </ng-container> 
+            <!-- Delete -->
+            <ng-container matColumnDef="Delete">
+                <th mat-header-cell *matHeaderCellDef> Delete </th>
+                <td width="10%" mat-cell *matCellDef="let element">
+                    <button class="edit_pencil_icon" [disabled]="element.IsAlloted==true?true:false" color="warn" mat-icon-button (click)="Delete(element)">
+                        <mat-icon >delete_forever</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="bundleColumns;sticky:true" style="height: 30px;background-color: aquamarine; font-weight: bold;" ></tr>
+            <tr mat-row *matRowDef="let row; columns: bundleColumns;" style="height: 30px;" ></tr>                
+            <tr class="mat-row" *matNoDataRow>
+                <td class="mat-cell" colspan="10">No record found</td>
+            </tr>
+        </table>
+        </div>
+        <!-- <mat-paginator [pageSizeOptions]="[5, 10, 20]"
+                           showFirstLastButtons
+                           aria-label="Select page of periodic elements">
+            </mat-paginator> -->            
+    </div>   
+</div>
+

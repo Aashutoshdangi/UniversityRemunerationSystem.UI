@@ -1,0 +1,66 @@
+
+<div class="row bg-lsgreen pt-1 " style="margin:-24px -24px 0px -24px;font-size: 16px;">
+    <div class="col-md-11 text-center">
+        <span>Allotment Details (AllotmentNo = {{data.AllotmentNo}} / ID = {{data.AllotmentID}} )</span>&nbsp;
+        <span class="small">Dated = {{data.AllotmentDate|date:'dd/MM/yyyy'}}</span>
+        
+    </div>
+    <div class="col-md-1">
+        <mat-icon color="warn" mat-dialog-close matTooltip="Close">close</mat-icon>
+    </div>
+</div>
+<!-- <h3  class="bg-lsgreen text-center py-1 ps-3" style="margin:-24px -24px 0px -24px">Allotment Details (Id = {{data.AllotmentID}})</h3> -->
+<div class="row mt-3">
+    <div class="col-md-12">
+        <div class="row">
+            <!-- <div class="col-md-4">Allotment ID: {{data.AllotmentID}}</div> -->
+            <div class="col-md-12">Exam Name: {{data.ExamName}}</div>
+        </div>
+        <div class="row mt-1">
+            <div class="col-md-4">Subject: {{data.SubjectDesc}}</div>
+            <div class="col-md-4">Paper: {{data.ThPaperDesc}}</div>
+            <div class="col-md-4">Maximum Marks : {{data.MaxMarks}}</div>
+        </div>
+        <!-- <div class="row">
+            <div class="col-md-4">Paper No. :  {{data.ThPaperNo}}</div>
+            <div class="col-md-8">Maximum Marks : {{data.MaxMarks}}</div>@
+        </div> -->
+        <div class="row">
+      
+            <div class="col-md-4">Bundle No.: {{data.BundleCode}}</div>
+            <div class="col-md-8">No. Of Copies: {{data.NoOfCopiesInBundle}}</div>
+        </div>
+        <!-- [hidden]="  data.CollegeName != null &&  data.CollegeName != '' || data.ProfessorName  != '' &&  data.ProfessorName  != null ? true :  false  " -->
+        <!-- <div  class="row">
+             <div class="col-md-12" style="text-align: center;" >Alloted </div>
+            
+        </div> -->
+        <div  class="row" >
+        <div class="col-md-6"  [hidden]=" data.CollegeName ? false : true"> College Name : {{data.CollegeName}}</div>
+      
+        <div class="col-md-6"  [hidden]=" data.ProfessorName ? false: true">Professor Name : {{data.ProfessorName}}</div>
+        <!-- <div class="col-md-4"  [hidden]=" data.ProfessorName ? false: true"> {{data.ProfessorName}} </div> -->
+
+    </div>
+        <div class="row" *ngIf="session.IsDispatchRequired">
+            <!-- <h4 class="text-danger mt-3">Dispatch Details :- </h4><hr/>     -->
+            <hr class="mt-2 text-danger"/>
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-5">Dispatch Date : {{data.UnivDispatchDate|date:'dd MMM, yyyy'}}</div>
+                    <div class="col-md-7">Dispatched By : {{data.UnivDispatchBy==1?'By Vehicle':data.UnivDispatchBy==2?'Physical/Professor Collect':'Transportation'}}</div>
+                </div>
+                <div class="row" *ngIf="data.UnivDispatchBy==3">
+                    <div class="col-md-5">Vehicle No. : {{data.UnivVehicleNo}}</div>
+                    <div class="col-md-7">Bilty : {{data.UnivBilty}}</div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="row">
+            <div class="col-md-12 text-end">
+                <button mat-raised-button color="warn" mat-dialog-close>Close</button>
+            </div>
+            
+        </div> -->
+    </div>
+</div>

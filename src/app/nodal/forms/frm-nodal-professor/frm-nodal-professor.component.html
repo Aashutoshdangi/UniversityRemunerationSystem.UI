@@ -1,0 +1,189 @@
+
+<div class="row px-0" style="width: 100%;">
+ 
+    <div class="col-md-11 mx-auto mt-4 px-0 pb-3 border" style="background-color: #FFFFFF;">
+        <h3 class="text-center bg-lsgreen py-0 "><mat-icon class="align-middle">assignment_ind</mat-icon>&nbsp;&nbsp; Copy Allotment  Nodal  College To Professors  </h3> 
+       
+        <form [formGroup]="frmNodalAllotmentByUniversity"> 
+        <div class="row mx-2">
+            <div class="col-md-4">
+                <ng-multiselect-dropdown formControlName="ExamCD" [placeholder]="'-Select Exam-'" [settings]="ddlSearchSettings()"
+                    [data]="dropdownExamList" (onSelect)="onExamChange()" >                    
+                </ng-multiselect-dropdown>
+                <mat-error *ngIf="ctrl['ExamCD'].touched && ctrl['ExamCD'].hasError('required')">Required !!
+                </mat-error>
+            </div>           
+            <div class="col-md-4">
+                <mat-form-field class="full-width">                    
+                    <mat-label>Subject</mat-label>
+                    <mat-select formControlName="SubjectDesc" #sub (selectionChange)="filterProfessor(sub.value)">
+                        <mat-option *ngFor="let sub of dtSubject|filter:'ExamCD':ctrl['ExamCD'].value?.length>0?ctrl['ExamCD'].value[0].ExamCD:0" [value]="sub.SubjectDesc">
+                            {{sub.SubjectDesc}}
+                        </mat-option>
+                    </mat-select> 
+                    <mat-error *ngIf="ctrl['SubjectDesc'].touched && ctrl['SubjectDesc'].hasError('required')">Required !!</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-md-4">
+                <mat-form-field class="full-width">
+                    <mat-label>Paper Name</mat-label>
+                    <mat-select formControlName="SubCD" (selectionChange)="this.filterAvailableBundle($event.value); uncheckIsOtherProfessor();" ><!--(selectionChange)="this.filterAllotment($event.value)-->
+                        <mat-option *ngFor="let item of dtThPaper |filter:'ExamCD':(ctrl['ExamCD'].value?.length>0?ctrl['ExamCD'].value[0].ExamCD:0)|filter:'SubjectDesc':sub.value" [value]="item.SubCD" >
+                            {{item.ThPaperDesc}}
+                        </mat-option>
+                    </mat-select>  
+                    <mat-error  *ngIf="ctrl['SubCD'].touched && ctrl['SubCD'].hasError
+                    ('required')">Required !!</mat-error>
+                </mat-form-field>
+            </div>
+        </div>     
+        <div class="row mx-2 ">
+            <div class="col-md-3">
+            
+                <!-- <mat-checkbox class="mt-13" [checked]="IsOtherProfessor" (change)="onCbkOtherSubChange($event)" #cbk>Other Subject(s) Nodal Colleges</mat-checkbox> -->
+                <span>  <mat-checkbox class="mt-13" [disabled]="isDisabled"  [checked]="IsOtherProfessor" (change)="onCbkRejectedBundle($event)" #cbk> Reverted Subj-Wise Bundles By Professors</mat-checkbox>    </span>
+          
+            </div>
+            <div class="col-md-3">
+                <!-- <P [ngClass]="{'blink-once': shouldBlink}" > {{this.ReturnedCount ? this.ReturnedCount : ''}}</P>  -->
+                <p [ngClass]="{ 'professor_reject_cnt_disable': isDisabled, 'professor_reject_cnt': !isDisabled }" class="professor_reject_cnt">{{ this.ReturnedCount ? this.ReturnedCount : '0' }}</p>
+                &nbsp;
+                <!-- <Button mat-raised-button (click)="ShowAllRejectedBundle();"> Show All  </Button> -->
+                <!-- <span>  <mat-checkbox class="mt-13" [disabled]="isDisabled"  [checked]="AllRejectedBundle" (change)="ShowAllRejectedBundle($event)" #cbkAll> Show All</mat-checkbox>    </span> -->
+                <mat-checkbox
+                class="mt-13" 
+                [disabled]="isDisabled"
+                [checked]="AllRejectedBundle"
+                (change)="ShowAllRejectedBundle($event)" #cbkIsAllRejected>
+                Show All Reverted
+              </mat-checkbox>
+           
+                <!-- <mat-form-field class="full-width">  
+                                    
+                    <mat-label>Other Subject</mat-label>
+                    <mat-select formControlName="SubjectDescAll" name="SubjectDescAll" (selectionChange)="filterProfessorOtherSub(ctrl['SubjectDescAll'].value)"  [disabled]="cbk.checked==false">
+                        <mat-option *ngFor="let sub of ddlAllSubjects" [value]="sub.SubjectDesc">
+                            {{sub.SubjectDesc}}
+                        </mat-option>
+                    </mat-select>                             
+                </mat-form-field> -->
+            </div>  
+            <!-- <div>
+                <button (click)="GotoAcceptPage();"  >Go To Accept</button>                 
+
+            </div>  -->
+            <div class="col-md-5 text-end">
+               <!--(click)="Save()"  disabled= "{{cbkIsAllRejected.checked ?'true':'false'}}"-->                
+               <button 
+              
+                 
+               mat-raised-button
+               color="lsgreen" 
+               #savetry
+               [value]="(cbk.checked || AllRejectedBundle== true) ? 1 : 0"
+               (click)="Save((cbk.checked || AllRejectedBundle== true) ? 1 : 0)"
+               [disabled]="frmNodalAllotmentByUniversity.invalid">
+               {{ (cbk.checked || cbkIsAllRejected.checked) ? 'Reallot' : 'Allot' }}
+             </button>
+                <!-- <button mat-raised-button color="lsgreen"   #savetry    [value]="cbk.checked ? 1 : 0"  (click)="Save(savetry._elementRef.nativeElement.value)" (click)="Save($event);" [disabled]="frmNodalAllotmentByUniversity.invalid" > {{cbk.checked  ?'Rea':'A'}}llot</button>(click)="Save()"                 -->
+ <!--  -->
+               
+            </div>
+            <div class="col-md-1 px-0">
+                <button type="button"  mat-raised-button color="warn" (click)="clearForm();cbk.checked=false" >Clear</button>
+            </div>           
+        </div>                  
+        <div class="row px-3" >        
+            <div class="col-md-4" ><!--{{ctrl['ExamCD'].value|json}}  {{cbk.checked?'Other':''}}  -->
+                <h4 class="bg-lsgreen my-0 text-center"> {{cbk.checked|| cbkIsAllRejected.checked ?'Reverted':'Available'}}  Bundles AT Nodal</h4>        
+                <ul class="list-group border border-warning px-2 tbl-scroll" style="height: 250px;overflow-y: auto;border-radius: 0px;">
+                    <!-- <mat-checkbox    *ngFor="let b of AvailableBundles|filter:'ExamCD':(ctrl['ExamCD']?.value[0]?.ExamCD)|filter:'SubCD':ctrl['SubCD'].value;" [value]="b.BundleCD" [checked]="b.checked" (change)="onCheckBoxClick($event,b)">{{b.BundleName}}</mat-checkbox>                  
+                -->
+
+                <mat-checkbox 
+                *ngFor="let b of (cbkIsAllRejected?.checked ?  GetAllAvailableBundles  : (AvailableBundles | filter:'ExamCD':(ctrl['ExamCD']?.value[0]?.ExamCD) | filter:'SubCD':ctrl['SubCD'].value))"
+                [value]="b.BundleCD" 
+                [checked]="b.checked" 
+                (change)="onCheckBoxClick($event, b)">
+                {{b.BundleName}}
+              </mat-checkbox>
+              
+
+
+                    <!-- <mat-checkbox
+  *ngFor="let b of GetAllAvailableBundles  ? GetAllAvailableBundles : (AvailableBundles | filter:'ExamCD':(ctrl['ExamCD']?.value[0]?.ExamCD) | filter:'SubCD':ctrl['SubCD'].value)"
+  [value]="b.BundleCD"
+  [checked]="b.checked"
+  (change)="onCheckBoxClick($event, b)">
+  {{ b.BundleName }}
+</mat-checkbox> -->
+
+
+                    <!-- <mat-checkbox
+  *ngFor="let b of filteredBundles"
+  [value]="b.BundleCD"
+  [checked]="b.checked"
+  (change)="onCheckBoxClick($event, b)"
+>
+  {{ b.BundleName }}
+</mat-checkbox> -->
+           
+                </ul>
+            </div>   
+            
+            <div class="col-md-4" >    
+                <h4 class="bg-lsgreen my-0 text-center"> Available Professors</h4>        
+                <ul class="list-group border border-warning px-2 tbl-scroll" style="height: 250px;overflow-y: auto;border-radius: 0px;">
+                    <mat-checkbox *ngFor="let item of filteredNodal;let i=index" [value]="item.UserID" name="cbk" [checked]="item.checked" (change)="onCbkProfessorClick($event,item);" >{{item.UserName+' (Pending- '+filterPending(item.UserID)}}</mat-checkbox>                   
+                </ul>
+            </div>   
+            <!-- <div class="col-md-4" >    
+                <h4 class="bg-lsgreen my-0 text-center">{{cbk.checked?'Other':''}} Available Professors</h4>        
+                <ul class="list-group border border-warning px-2 tbl-scroll" style="height: 250px;overflow-y: auto;border-radius: 0px;">
+                    <mat-checkbox *ngFor="let item of filteredNodal;let i=index" [value]="item.CollegeID" name="cbk" [checked]="item.checked"  (change)="onCbkProfessorClick($event,item)"  >{{(item.CollegeName)}}</mat-checkbox>                   
+                </ul>
+            </div>             -->
+            <div class="col-md-4" >    
+                <h4 class="bg-lsgreen my-0 text-center">Alloted Bundles to Professor</h4>                                      
+                <ul class="list-group border border-warning px-2 pt-1 tbl-scroll" style="height: 250px;overflow-y: auto;border-radius: 0px;">                    
+                    <!-- |filter:'ExamCD':(ctrl['ExamCD']?.value[0]?.ExamCD)|filter:'SubCD':ctrl['SubCD'].value" -->
+                    <!-- <li *ngFor="let b of dtAlloted">{{'BundleCode-'+ b.BundleCode+' :- '+b.ProfessorName}}</li>                 -->
+                    <li *ngFor="let b of dtAlloted|filter:'ExamCD':(ctrl['ExamCD']?.value[0]?.ExamCD)|filter:'SubCD':ctrl['SubCD'].value">{{'BundleCode-'+ b.BundleCode+' :- '+b.ProfessorName}}</li>                
+
+
+                </ul>
+            </div>
+            <div class="col-md-4 pt-2">
+                <span [ngClass]="msg[1]==0?'text-danger':'text-success'">{{msg[0]}}</span>
+            </div>
+        </div>
+        <!-- <div>        <h3 class=" py-0 " style="background-color: rgb(33, 191, 226); "><mat-icon class="align-middle">map</mat-icon>&nbsp; <span class="text-center " style="color:#b61111"> &nbsp;&nbsp; Recent Allotment {{  NewAllotmentCount? NewAllotmentCount:0 }}  </span> <span class="text-right"  style="color:#0c4358"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   Total Professor Alloted   {{  ProfessorAllotedCount ? ProfessorAllotedCount : 0 }}  </span> <span style="color:#520c0c"> &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;  Total Allotment {{  TotalAllotcount? TotalAllotcount:0 }} </span> </h3> 
+        </div> -->
+        <div style="background-color: rgb(16, 185, 163); padding: 1px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+              
+              <!-- Left -->
+              <div style="color:#b61111;">
+                <mat-icon class="align-middle">map</mat-icon>
+                Recent Allotment: {{ NewAllotmentCount || 0 }}
+              </div>
+              
+              <!-- Center -->
+              <div style="color:#3d2b66;; text-align: center; flex: 1;">
+                Total Bundle Allotted for Professor: {{ ProfessorAllotedCount || 0 }}
+              </div>
+              
+              <!-- Right -->
+              <div style="color:#520c0c; text-align: right;">
+                Total Allotment: {{ TotalAllotcount || 0 }} &nbsp;
+              </div>
+          
+            </div>
+          </div>
+          
+          
+       
+    </form>    
+    </div>    
+   
+</div>

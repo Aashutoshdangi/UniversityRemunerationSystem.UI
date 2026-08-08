@@ -1,0 +1,206 @@
+<div class="row mx-0" style="width: 100%;">
+    <div class="col-md-10 mx-auto pb-1 mt-3 px-0 border user_section_form" style="width: 108%;">
+        <h3 class="text-center bg-lsgreen py-0"><mat-icon class="align-middle">person_add_alt</mat-icon>&nbsp;&nbsp; Create Nodal </h3>
+        <form [formGroup]="frmNodal" (submit)="SaveNodal(); txtsearch.value=''" novalidate ><!-- #userFrm="ngForm"  (submit)="userFrm.invalid?false:SaveUser(userFrm);"-->
+        <div class="row mx-2">
+           <div class="col-md-4">
+                <div class="usertype">
+                <mat-form-field class="full-width input_padding">
+                    <mat-label>College Name</mat-label>  
+                         
+                    <mat-select (selectionChange)="filterCollegeType($event)"  required formControlName="CollegeTypeID"  >  
+                        <!-- {{isEdit?[disabled]="true":[disabled]="false"}} -->
+
+                        <mat-option *ngFor="let type of TblCollegeType" [value]="type.CollegeID">
+                            {{type.CollegeName}}
+                        </mat-option>
+                    </mat-select>                   
+                    <mat-error *ngIf="frm['CollegeTypeID']?.touched && frm['CollegeTypeID'].errors">Required !!</mat-error>
+                </mat-form-field>
+            </div>
+            </div>
+            <div class="col-md-3">
+                <mat-form-field class="full-width input_padding">
+                    <mat-label>Email Id(Login ID)</mat-label>
+                    <!-- pattern="\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$" -->
+                    <input type="text" matInput formControlName="EmailID" (blur)="toUppper('EmailID')"
+                         pattern="\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$" maxlength="90"
+                        required="required" autocomplete="off" >
+                        <mat-error *ngIf="frm['EmailID'].touched && frm['EmailID'].hasError('required')">Required !!</mat-error>
+                        <mat-error *ngIf="frm['EmailID'].touched && frm['EmailID'].hasError('pattern')">Invalid email id !!</mat-error>
+                        <mat-error *ngIf="frm['EmailID'].touched && frm['EmailID'].hasError('maxlength')">Maximum 90 characters Allowed !!</mat-error>
+                </mat-form-field>
+            </div>
+
+            <div class="col-md-2">
+                <mat-form-field class="full-width input_padding">
+                    <mat-label>Contact No</mat-label>
+                    <input type="text" matInput formControlName="ContactNo" (blur)="toUppper('ContactNo')"
+                        required="required" autocomplete="off" maxlength="10" >
+                        <mat-error *ngIf="frm['ContactNo'].touched && frm['ContactNo'].hasError('maxlength')">Maximum 10 digits Allowed !! !!</mat-error>
+                        <mat-error *ngIf="frm['ContactNo'].touched && frm['ContactNo'].hasError('required')">Required !!</mat-error>
+                </mat-form-field>
+            </div>
+
+            <div class="col-md-3">
+                <mat-form-field class="full-width input_padding">
+                    <mat-label>Address</mat-label>
+                    <input type="text" matInput formControlName="Address" (blur)="toUppper('Address')"
+                        required="required" autocomplete="off" >
+                        <mat-error *ngIf="frm['Address'].touched && frm['Address'].hasError('required')">Required !!</mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row mx-2">
+            <div class="col-md-3">
+                <!-- (selectionChange)="filterUserType($event)" -->
+                <mat-form-field class="full-width input_padding">
+                    <mat-label>District Name</mat-label>                    
+                    <mat-select  required formControlName="DistrictTypeID">
+                        <mat-option *ngFor="let type of TblDistrictType" [value]="type.DistrictID">
+                            {{type.DistrictName}}
+                        </mat-option>
+                    </mat-select>                   
+                    <mat-error *ngIf="frm['DistrictTypeID']?.touched && frm['DistrictTypeID'].errors">Required !!</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-md-3">
+                <mat-form-field class="full-width input_padding">
+                    <mat-label>In-Charge Name</mat-label>
+                    <input type="text"  matInput formControlName="InChargeName" (blur)="toUppper('InChargeName')"
+                        required="required" autocomplete="off" >
+                        
+                        <mat-error *ngIf="frm['InChargeName'].touched && frm['InChargeName'].hasError('required')">Required !!</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-md-3">
+                <mat-form-field class="full-width input_padding">
+                    <mat-label>In-Charge Contact No</mat-label>
+                    <span matPrefix>+91 &nbsp;</span>
+                    <input type="text" matInput formControlName="InChargeContactNo" (blur)="toUppper('InChargeContactNo')"
+                    pattern="^[5-9]\d{9}$" (keypress)="preventInvalidKey($event,'[0-9]')" maxlength="10"
+                    required="required" autocomplete="off" >
+                    <mat-error *ngIf="frm['InChargeContactNo'].touched && frm['InChargeContactNo'].hasError('pattern')"> Invalid mobile number !!</mat-error>
+                    <mat-error *ngIf="frm['InChargeContactNo'].touched && frm['InChargeContactNo'].hasError('required')">Required !!</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="row-flex">
+                    <div class="col-md-61">
+                        <button mat-raised-button color="lsgreen" type="submit" class="w-75 submit_btn me-2"   [disabled]="frmNodal.invalid" >{{isEdit?'Update':'Submit'}}</button>
+                    </div>
+                    <div class="col-md-61">
+
+                        <button type="button"  mat-raised-button color="warn" class="w-50" (click)="clearForm(); clearSearch();  txtsearch.value=''" >Clear</button>
+                    </div>                    
+                </div>
+            </div>
+        </div>
+      
+    </form>
+    </div>
+</div>
+
+<!-- Grid Section Start -->
+<div class="row mx-0">
+    <div class="col-md-12 mx-auto px-0  mt-4  bg-light border">
+        <div class="row bg-lsgreen mx-0 mb-3 text-end">
+            <div class="col-md-5 user_icon"><mat-icon class="align-middle align-end">people_alt</mat-icon> &nbsp; <span>Existing Nodals</span></div>
+            <div class="col-md-4">
+                <input type="text" #txtsearch class="form-control search_bar form-control-sm w-50" (keyup)="applyFilter($event)" placeholder="Search..">
+            </div>
+            <div class="col-md-3">
+                <button  class="form-control search_bar form-control-sm w-50"  type="button"  mat-raised-button color="accent"   (click)="GetNodalXL()">   Excel Download</button>
+
+            </div>
+        </div>
+        <div class="row mx-2  " style="flex: 1; min-height: 0;">
+            <div class="col-md 12 tbl-scroll grid_table px-0 mx-2" >       
+            <table mat-table [dataSource]="dtNodalGrid" style="width: 100%;" >
+            <!-- <ng-container matColumnDef="SN." >
+                <th  mat-header-cell *matHeaderCellDef > SN. </th>
+                <td mat-cell  width="6%" *matCellDef="let element;let i=index" > {{i+1}} </td>
+            </ng-container> -->
+            <ng-container  matColumnDef="NodalID"  >
+                <th mat-header-cell *matHeaderCellDef style="padding-left: 6px; padding-right: 0px;">Nodal ID</th>
+                <td mat-cell width="5%" *matCellDef="let element"> {{element.NodalID}} </td>
+            </ng-container>
+            <ng-container matColumnDef="CollegeID">
+                <th mat-header-cell *matHeaderCellDef style="padding-left: 6px;"> College ID </th>
+                <td align="center" mat-cell  width="5%" *matCellDef="let element"> {{element.CollegeID}} </td>
+            </ng-container>
+            <ng-container matColumnDef="CollegeName">
+                <th mat-header-cell *matHeaderCellDef>  CollegeName </th>
+                <td mat-cell width="25%" *matCellDef="let element"> {{element.CollegeName}} </td>
+            </ng-container>  
+             <ng-container matColumnDef="EmailID">
+                <th mat-header-cell *matHeaderCellDef style="padding-left: 0px;"> Email ID </th>
+                <td mat-cell  width="15%" *matCellDef="let element"> {{element.EmailID}} </td>
+            </ng-container>
+               <ng-container matColumnDef="Address">
+                <th mat-header-cell *matHeaderCellDef> Address </th>
+                <td mat-cell  width="10%" *matCellDef="let element"> {{element.Address}} </td>
+            </ng-container>
+             <ng-container matColumnDef="ContactNo">
+                <th mat-header-cell *matHeaderCellDef>College Contact </th>
+                <td mat-cell  width="10%" *matCellDef="let element"> {{element.ContactNo}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="DistrictName">
+                <th mat-header-cell *matHeaderCellDef>District Name </th>
+                <td mat-cell  width="10%" *matCellDef="let element"> {{element.DistrictName}} </td>
+            </ng-container>
+
+    <ng-container matColumnDef="InChargeName">
+                <th mat-header-cell *matHeaderCellDef>InChargeName </th>
+                <td mat-cell  width="10%" *matCellDef="let element"> {{element.InChargeName}} </td>
+            </ng-container>
+
+   <ng-container matColumnDef="InChargeContactNo">
+                <th mat-header-cell *matHeaderCellDef>InCharge ContactNo </th>
+                <td mat-cell  width="10%" *matCellDef="let element"> {{element.InChargeContactNo}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="LoginPassword">
+                <th mat-header-cell *matHeaderCellDef> Password </th>
+                <td mat-cell width="7%" *matCellDef="let element">
+                    <button class="edit_pencil_icon" matSuffix mat-icon-button>
+                        <mat-icon class="text-success" (click)="ShowPassword(element.LoginPassword);txtsearch.value=''">visibility</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+
+
+            <ng-container matColumnDef="Active">
+                <th mat-header-cell *matHeaderCellDef> Active/ Deactive </th>
+                <td mat-cell align="center" width="10%" *matCellDef="let element">                   
+                    <button class="edit_pencil_icon" matSuffix mat-icon-button (click)="ActiveDeactiveNodal(element); ">
+                        <mat-icon [class]="element.IsActive?'activeUser':'inactiveUser'">{{element.IsActive?'toggle_on':'toggle_off'}}</mat-icon>
+                      </button>                    
+                </td>
+            </ng-container>
+             <ng-container matColumnDef="Edit">
+                <th mat-header-cell *matHeaderCellDef> Edit </th>
+                <td mat-cell width="6%" *matCellDef="let element;let i=index;" > 
+                    <button matSuffix mat-icon-button (click)="EditNodal(element,i);" class="edit_pencil_icon">
+                        <mat-icon color="primary">border_color</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true"  style="height: 31px; background-color: #007e77" ></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"  [ngClass]="NodalIDForCss == row.NodalID?'row-selected':''"   style="height: 30px;"></tr>
+            <tr class="mat-row " style="height: 30px;" *matNoDataRow>
+                <td class="mat-cell" colspan="10">No record found</td>
+            </tr>
+        </table>
+        
+</div>
+    </div>
+</div>
+<!-- Grid Section End -->
+
+
+
+
+
+

@@ -1,0 +1,51 @@
+.activeUser{
+    color: green;
+    font-size: 35px;    
+
+}
+.inactiveUser{
+    color: red;
+    font-size: 35px; 
+}
+
+.activeUser,.inactiveUser:hover{
+    cursor: pointer;
+}
+.mat-form-field{
+    width: 100%;
+}
+.mat-row{
+    height: 5px !important;
+  }
+  
+.search_bar{
+    min-height: 25px !important;
+    height: 25px;
+    margin: 3px 0;
+}
+.user_icon{
+    margin-top: 4px;
+}
+.row-flex{
+    display: flex;
+    float: right;
+}
+.row-flex .submit_btn{
+    padding: 0;
+    margin-left: 10px;
+}
+
+.row-selected{
+    background-color: rgb(208, 246, 244);
+}
+
+
+.tblUser{
+    height: 350px;
+    overflow: auto;
+}
+.tblProf{
+    height: 290px;
+    overflow: auto;
+}
+

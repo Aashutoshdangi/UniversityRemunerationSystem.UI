@@ -1,0 +1,300 @@
+<div class="row ms-1" style="width: 100%;">
+    <div class="col-md-12 mx-auto mt-4 px-0">
+        <div class="row"  >
+            <div class="col-md-1">
+              
+            </div>
+            <div class="col-md-2">
+                <mat-form-field class="full-width">
+                    <mat-label>Professor Name</mat-label>
+                    <mat-select [(ngModel)]="ProfessorID" (valueChange)="onProfessorChange($event)">
+                      <mat-option *ngFor="let item of dtProfessor" [value]="item.ProfessorID">
+                        {{item.ProfessorName}}
+                      </mat-option>
+                    </mat-select>
+                </mat-form-field>                
+            </div>
+            <div class="col-md-2 text-center" style="
+            margin-top: 12px;
+            margin-left: 111px;
+        ">
+                <button mat-raised-button color="primary" (click)="onPayNow()">Pay Now</button>
+                <button mat-raised-button color="warn" class="ms-3" (click)="clear()">Clear</button>
+
+            </div>
+            <div class="col-md-5"  hidden="true">
+                <button mat-raised-button color="accent" class="ms-3" (click)="PartPayment()">Partial Payment</button>
+                
+            </div>
+            <div class="col-md-3" style="margin-top: 26px;">
+                <span [ngClass]="msg[1]==0?'text-danger':'text-success'">{{msg[0]}}</span>
+            </div>
+        </div>
+        <!-- <h3 class="text-center bg-lsgreen py-0">
+            <mat-icon class="align-middle">card_giftcard</mat-icon>&nbsp;&nbsp; Payment
+        </h3>         -->
+
+        <h3 class="text-center bg-lsgreen py-0 " style="margin-top: 11px; "><mat-icon class="align-middle">paid</mat-icon>&nbsp;&nbsp; Payment Page</h3>
+        <div class="row">
+            <div class="col-md-1 border" >
+            </div>
+            <div class="col-md-4 border" style="height: 500px;">
+                <h1 style="background-color: rgb(184 219 167);">Un-Paid</h1>
+                <table [ngClass]="'table table-bordered'" mat-table [dataSource]="GridSubmitAllocation|filter:'IsPaid':false" style="background-color: rgb(217, 235, 184);">                           
+                    <ng-container matColumnDef="Cbk" >
+                        <th width="10%" mat-header-cell *matHeaderCellDef>Select </th>
+                        <td mat-cell *matCellDef="let element;"> 
+                            <mat-checkbox (change)="onCbkChange($event)" [value]="element.AllotmentID" [checked]="element.checked" ></mat-checkbox>
+                        </td>
+                    </ng-container>
+                    <!-- Sr.No.-->
+                    <ng-container matColumnDef="Sr.No." >
+                        <th width="10%" mat-header-cell *matHeaderCellDef> Sr.No. </th>
+                        <td mat-cell *matCellDef="let element;let i=index"> {{i+1}} </td>
+                    </ng-container>
+                    <!-- ExamName -->
+                    <ng-container matColumnDef="AllotmentNo" >
+                        <th  width="18%" mat-header-cell *matHeaderCellDef> Allotment No. </th>
+                        <td mat-cell *matCellDef="let element;"> {{element.AllotmentNo}} </td>
+                    </ng-container>                 
+                    <!-- Subject -->
+                    <ng-container matColumnDef="ProfessorName">
+                        <th  width="34%" mat-header-cell *matHeaderCellDef> Professor Name </th>
+                        <td mat-cell *matCellDef="let element"> {{element.ProfessorName}} </td>
+                    </ng-container>
+                     <!-- ThPaperNo -->
+                     <ng-container matColumnDef="Amount">
+                        <th  width="16%" mat-header-cell *matHeaderCellDef> Amount </th>
+                        <td mat-cell *matCellDef="let element"> {{element.Amount|currency:'INR':'symbol-narrow'}} </td>
+                    </ng-container>                        
+                   
+                    <ng-container matColumnDef="Action" hidden>
+                        <th width="70" mat-header-cell *matHeaderCellDef style="text-align: center;padding-right: 0;"> Action </th>
+                        <td width="70" mat-cell *matCellDef="let element" style="text-align: center;padding-right: 0;">
+                            <button class="edit_pencil_icon" mat-icon-button  [disabled]="element.IsReceived==true"  >
+                                <mat-icon [color]="element.IsReceived==true?'warn':'white'" matTooltip="Receive">{{element.IsReceived==true?'lock':'task'}}</mat-icon>                        
+                            </button> 
+                            &nbsp;                  
+                             <button mat-icon-button  class="edit_pencil_icon">
+                                <mat-icon matTooltip="View">visibility</mat-icon>                        
+                            </button>
+                        </td>                                      
+                    </ng-container>  
+                                      
+                    <tr mat-header-row *matHeaderRowDef="unpaidGridColumns;sticky:true" style="height: 30px;background-color: rgb(14, 95, 68); font-weight: bold;" ></tr>
+                    <tr mat-row class="text-white" *matRowDef="let row; columns: unpaidGridColumns;" style="height: 30px;background-color:transparent;" ></tr>                
+        
+                    <tr class="mat-row" *matNoDataRow >
+                        <td class="mat-cell" colspan="6">No record found</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- <div class="col-md-4" *ngIf="!this.IsCbkSelectOne" >
+
+            </div> -->
+            <div class="col-md-2" ></div>
+            <div class="col-md-4"  *ngIf="this.IsCbkSelectOne">
+             <!-- Grid Section Start -->
+          
+            <table mat-table [dataSource]="dtPartPayment" style="width: 100%;" >
+            <!-- UserID Column -->
+            
+         
+            <ng-container matColumnDef="Cbk" >
+                
+                <th width="10%" mat-header-cell *matHeaderCellDef>Select 
+                  
+                </th>
+                <td mat-cell *matCellDef="let element;"> 
+                    <mat-checkbox (change)="onCbkChange($event)"    [value]="element.ProfessorID" [checked]="element.checked" ></mat-checkbox>
+                </td>
+            </ng-container>
+            
+            <ng-container matColumnDef="Sr.No." >
+                <th  mat-header-cell *matHeaderCellDef > SN. </th>
+                <td mat-cell  width="6%" *matCellDef="let element;let i=index" > {{i+1}} </td>
+            </ng-container>
+            <!-- UserName Column (change)="onCbkChange($event)" [value]="element.AllotmentNo" [checked]="element.checked"  -->
+            <ng-container matColumnDef="ProfessorName" >
+                <th mat-header-cell *matHeaderCellDef> Professor Name </th>
+                <td mat-cell width="22%" *matCellDef="let element"> {{element.ProfessorName}} </td>
+            </ng-container>
+            <!-- UserType Column -->
+            <!-- <ng-container matColumnDef="Amount">
+                <th mat-header-cell *matHeaderCellDef>TotalAmount </th>
+                <td mat-cell  width="11%" *matCellDef="let element"> {{element.TotalAmount}} </td>
+            </ng-container> -->
+
+            
+            <ng-container matColumnDef="Amount">
+                <th  width="16%" mat-header-cell *matHeaderCellDef> Total Amount </th>
+                <td mat-cell *matCellDef="let element"> {{element.Amount|currency:'INR':'symbol-narrow'}} </td>
+            </ng-container>  
+            <!-- <ng-container matColumnDef="PartPayment">
+                <th  width="16%" mat-header-cell *matHeaderCellDef> Part Payment</th>
+                <td mat-cell *matCellDef="let element"> {{element.TotalAmount|currency:'INR':'symbol-narrow'}} </td>
+
+            </ng-container>   -->
+            <ng-container matColumnDef="PartPayment">
+                <th width="10%" mat-header-cell *matHeaderCellDef> Part Payment</th>
+                <td mat-cell *matCellDef="let element">
+                  <ng-container *ngIf="!element.isEditing">
+                    {{element.PartPayment | currency:'INR':'symbol-narrow'}}
+                  </ng-container>
+                  <ng-container *ngIf="element.isEditing">
+                    <input type="number" [value]="element.PartPayment" (input)="onPartPaymentChange($event, element)" />
+                  </ng-container>
+                </td>
+              </ng-container>
+              
+          
+             <!-- <ng-container matColumnDef="ispaid">
+                <th mat-header-cell *matHeaderCellDef> Change </th>
+                <td mat-cell width="6%" *matCellDef="let element;let i=index;" > 
+                    <button matSuffix mat-icon-button  >
+                        <mat-icon color="primary">border_color</mat-icon>
+                    </button>
+                </td>
+            </ng-container> -->
+            <ng-container matColumnDef="Change">
+                <th mat-header-cell *matHeaderCellDef> Change </th>
+                <td mat-cell width="6%" *matCellDef="let element">
+                  <button mat-icon-button (click)="toggleEdit(element)">
+                    <mat-icon color="primary">{{ element.isEditing ? 'save' : 'border_color' }}</mat-icon>
+                  </button>
+                  <button [hidden]=" element.isEditing ? false : true " mat-icon-button (click)="toggleEditCancel(element)">
+                    <mat-icon color="red">cancel</mat-icon>
+                  </button>
+                </td>
+              </ng-container>
+
+            <!-- <ng-container matColumnDef="Action">
+                <th mat-header-cell *matHeaderCellDef> Pay Now </th>
+                <td mat-cell width="6%" *matCellDef="let element;let i=index;" > 
+                    <button mat-raised-button color="primary" >Pay Now</button>
+                </td>
+            </ng-container> -->
+            <ng-container matColumnDef="Action">
+                <th mat-header-cell *matHeaderCellDef> Pay Now </th>
+                <td mat-cell width="6%" *matCellDef="let element">
+                  <button mat-raised-button color="primary" (click)="PartpayNow(element)">Pay Now</button>
+                </td>
+              </ng-container>
+            
+            <tr mat-header-row *matHeaderRowDef="PartPaymentColumns;sticky:true" style="height: 30px;" ></tr>
+            <tr mat-row *matRowDef="let row; columns: PartPaymentColumns;" style="height: 30px;"></tr>
+           
+        </table>
+       
+<button   [disabled]="this.dtPartPayment.length === 0 ? true : false" (click)="btnPartPayAll();"> Pay All</button>
+<button [disabled]="this.dtPartPayment.length === 0 ? true : false" (click)=" this.IsbtnSelectAll?btnUnselectAll():btnSelectAll()"> {{this.IsbtnSelectAll?'Unselect':'select'}} All</button>
+
+
+            </div>
+            <div class="col-md-4 border" *ngIf="!this.IsCbkSelectOne">
+                <h1 style="background-color: rgb(141, 170, 125);">Paid</h1>
+                <table [ngClass]="'table table-bordered'" mat-table [dataSource]="GridSubmitAllocationGroupBy|filter:'IsPaid':true" style="background-color: rgb(148, 231, 148);">                           
+                    <!-- <ng-container matColumnDef="Cbk" hidden>
+                        <th width="10%" mat-header-cell *matHeaderCellDef>Select </th>
+                        <td mat-cell *matCellDef="let element;let i=index"> 
+                            <mat-checkbox ></mat-checkbox>
+                        </td>
+                    </ng-container> -->
+                    <!-- Sr.No.-->
+                    <ng-container matColumnDef="Sr.No." >
+                        <th width="10%" mat-header-cell *matHeaderCellDef> Sr.No. </th>
+                        <td mat-cell *matCellDef="let element;let i=index"> {{i+1}} </td>
+                    </ng-container>
+                    <!-- ExamName -->
+                    <ng-container matColumnDef="AllotmentNo" >
+                        <th  width="18%" mat-header-cell *matHeaderCellDef> Allotment No. </th>
+                        <td mat-cell *matCellDef="let element;"> {{element.AllotmentNo}} </td>
+                    </ng-container>                 
+                    <!-- Subject -->
+                    <ng-container matColumnDef="ProfessorName">
+                        <th  width="34%" mat-header-cell *matHeaderCellDef> Professor Name </th>
+                        <td mat-cell *matCellDef="let element"> {{element.ProfessorName}} </td>
+                    </ng-container>
+                     <!-- ThPaperNo -->
+                     <ng-container matColumnDef="Amount">
+                        <th  width="16%" mat-header-cell *matHeaderCellDef> Amount </th>
+                        <td mat-cell *matCellDef="let element"> {{element.Amount|currency:'INR':'symbol-narrow'}} </td>
+                    </ng-container>                        
+                   
+                    <ng-container matColumnDef="Action" hidden>
+                        <th width="70" mat-header-cell *matHeaderCellDef style="text-align: center;padding-right: 0;"> Action </th>
+                        <td width="70" mat-cell *matCellDef="let element" style="text-align: center;padding-right: 0;">
+                            <button class="edit_pencil_icon" mat-icon-button  [disabled]="element.IsReceived==true"  >
+                                <mat-icon [color]="element.IsReceived==true?'warn':'white'" matTooltip="Receive">{{element.IsReceived==true?'lock':'task'}}</mat-icon>                        
+                            </button> 
+                            &nbsp;                  
+                             <button mat-icon-button  class="edit_pencil_icon">
+                                <mat-icon matTooltip="View">visibility</mat-icon>                        
+                            </button>
+                        </td>                                      
+                    </ng-container>  
+                                      
+                    <tr mat-header-row *matHeaderRowDef="paidGridColumns;sticky:true" style="height: 30px;background-color: aquamarine; font-weight: bold;" ></tr>
+                    <tr mat-row class="text-white" *matRowDef="let row; columns: paidGridColumns;" style="height: 30px;background-color:transparent;" ></tr>                
+        
+                    <tr class="mat-row" *matNoDataRow >
+                        <td class="mat-cell" colspan="6">No record found</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+            <div class="col-md-4 border" *ngIf="this.IsCbkSelectOne">
+                <h1>Paid</h1>
+                <table [ngClass]="'table table-bordered'" mat-table [dataSource]="dtPaidPartPayment" style="background-color: transparent;">                           
+                    <!-- <ng-container matColumnDef="Cbk" hidden>
+                        <th width="10%" mat-header-cell *matHeaderCellDef>Select </th>
+                        <td mat-cell *matCellDef="let element;let i=index"> 
+                            <mat-checkbox ></mat-checkbox>
+                        </td>  'Sr.No.','ProfessorName','TotalAmount', 'PaidAmount','RemainingAmount'
+                    </ng-container> -->
+                    <!-- Sr.No.-->
+                    <ng-container matColumnDef="Sr.No." >
+                        <th width="2%" mat-header-cell *matHeaderCellDef> Sr.No. </th>
+                        <td mat-cell *matCellDef="let element;let i=index"> {{i+1}} </td>
+                    </ng-container>
+                    <!-- ExamName -->
+                    <ng-container matColumnDef="ProfessorName" >
+                        <th  width="30%" mat-header-cell *matHeaderCellDef>Professor Name </th>
+                        <td mat-cell *matCellDef="let element;"> {{element.ProfessorName}} </td>
+                    </ng-container>                 
+                    <!-- Subject -->
+                    <ng-container matColumnDef="TotalAmount">
+                        <th  width="15%" mat-header-cell *matHeaderCellDef> TotalAmount  </th>
+                       
+                        <td mat-cell *matCellDef="let element"> {{element.TotalAmount|currency:'INR':'symbol-narrow'}} </td>
+
+                    </ng-container>
+                     <!-- ThPaperNo -->
+                     <ng-container matColumnDef="PaidAmount">
+                        <th  width="16%" mat-header-cell *matHeaderCellDef> PaidAmount </th>
+                        <td mat-cell *matCellDef="let element"> {{element.PaidAmount|currency:'INR':'symbol-narrow'}} </td>
+                    </ng-container>    
+                    <ng-container matColumnDef="RemainingAmount">
+                        <th  width="16%" mat-header-cell *matHeaderCellDef> RemainingAmount </th>
+                        <td mat-cell 
+                        
+                        *matCellDef="let element"   [ngClass]="{
+                            'yellow-cell': element.RemainingAmount != 0,
+                            'green-cell': element.RemainingAmount === 0
+                          }"> {{element.RemainingAmount|currency:'INR':'symbol-narrow'}} </td>
+                    </ng-container>                       
+                   
+                                      
+                    <tr mat-header-row *matHeaderRowDef="PaidPartPaymentColumns;sticky:true" style="height: 30px;background-color: aquamarine; font-weight: bold;" ></tr>
+                    <tr mat-row class="text-white" *matRowDef="let row; columns: PaidPartPaymentColumns;" style="height: 30px;background-color:transparent;" ></tr>                
+        
+                    <tr class="mat-row" *matNoDataRow >
+                        <td class="mat-cell" colspan="6">No record found</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+

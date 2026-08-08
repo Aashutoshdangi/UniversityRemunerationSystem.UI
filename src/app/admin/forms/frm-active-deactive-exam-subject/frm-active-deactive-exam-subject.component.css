@@ -1,0 +1,29 @@
+.mat-mdc-radio-button ~ .mat-mdc-radio-button {
+    margin-left: 16px;
+  }
+
+  .activeUser{
+    color: green;
+    font-size: 35px;    
+
+}
+.inactiveUser{
+    color: red;
+    font-size: 35px; 
+}
+
+.activeUser,.inactiveUser:hover{
+    cursor: pointer;
+}
+.full-width{
+    width: 100%;
+}
+.text-right{
+    text-align: right;
+  }
+  .clearfix{
+    clear:both;
+  }
+.radio_area{
+    padding: 13px
+}

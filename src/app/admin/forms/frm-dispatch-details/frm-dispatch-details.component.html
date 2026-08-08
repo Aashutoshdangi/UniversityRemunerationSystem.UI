@@ -1,0 +1,119 @@
+<div class="row" style="width: 100%;">
+    <div class="col-md-10 mx-auto mt-4 px-0 border">
+        <h3 class="text-center bg-lsgreen py-0">
+            <mat-icon class="align-middle">card_giftcard</mat-icon>&nbsp;&nbsp; Dispatch Details
+        </h3>
+        <form [formGroup]="frmDispatch">
+                <div class="row mx-2">
+                    <div class="col-md-4">
+                        <ng-multiselect-dropdown formControlName="ExamCD" [placeholder]="'-Select Exam-'" [settings]="ddlSearchSettings()"
+                            [data]="dropdownExamList">
+                        </ng-multiselect-dropdown>
+                        <mat-error *ngIf="ctrl['ExamCD'].touched && ctrl['ExamCD'].hasError('required')">Required !!
+                        </mat-error>
+                    </div>                   
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>Subject</mat-label>
+                            <mat-select formControlName="SubjectDesc">
+                                <mat-option *ngFor="let sub of dtSubject|filter:'ExamCD':ctrl['ExamCD']?.value[0]?.ExamCD"
+                                    [value]="sub.SubjectDesc">
+                                    {{sub.SubjectDesc}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="ctrl['SubjectDesc'].touched && ctrl['SubjectDesc'].hasError('required')">
+                                Required !!</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>Paper Name</mat-label>
+                            <mat-select formControlName="SubCD">
+                                <mat-option *ngFor="let item of dtThPaper |filter:'ExamCD':(ctrl['ExamCD']?.value[0]?.ExamCD)|filter:'SubjectDesc':ctrl['SubjectDesc'].value"
+                                    [value]="item.SubCD">{{item.ThPaperDesc}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="ctrl['SubCD'].touched && ctrl['SubCD'].hasError('required')">Required !!
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-2">
+                        <mat-form-field class="full-width">
+                            <mat-label>Alllotment No.</mat-label>
+                            <mat-select formControlName="AllotmentNo">
+                                <mat-option *ngFor="let item of dtAllotment|filter:'ExamCD':(ctrl['ExamCD']?.value[0]?.ExamCD)|filter:'SubCD':ctrl['SubCD'].value" [value]="item.AllotmentNo">{{item.AllotmentNo+'- Bundles:'+item.NoOfBundles}}</mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="ctrl['AllotmentNo'].touched && ctrl['AllotmentNo'].hasError('required')">Required !!
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>           
+                <div class="row mx-2">                   
+                    <div class="col-md-3">                     
+                        <mat-form-field>
+                            <mat-label>Dispatch Date</mat-label> 
+                            <input matInput [matDatepicker]="picker" [max]="maxDate"  (keypress)="getDate($event)"
+                                formControlName="DispatchDate" >                               
+                            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                            <mat-datepicker #picker></mat-datepicker>
+                            <mat-error *ngIf="ctrl['DispatchDate'].touched && ctrl['DispatchDate'].hasError('required')">
+                                Required !!
+                            </mat-error>
+                        </mat-form-field>                    
+                    </div>
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>DispatchBy</mat-label>                           
+                            <mat-select  formControlName="DispatchBy" (selectionChange)="onDispatchByChange()">
+                                <mat-option [value]="1">By Vehicle</mat-option>
+                                <mat-option [value]="2">Physical/Professor Collect</mat-option>
+                                <mat-option [value]="3">Transportation</mat-option>
+                            </mat-select>  
+                            <mat-error *ngIf="ctrl['DispatchBy'].touched && ctrl['DispatchBy'].hasError('required')">
+                                Required !!
+                            </mat-error>                          
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-2">
+                        <mat-form-field class="full-width" *ngIf="ctrl['DispatchBy'].value==3">
+                            <mat-label>Vehicle No.</mat-label>
+                            <input type="text" matInput formControlName="VehicleNo" (blur)="toUppper('VehicleNo')" autocomplete="off" maxlength="12" pattern="^[A-Za-z0-9].*">                     
+                            <mat-error *ngIf="ctrl['VehicleNo'].touched && ctrl['VehicleNo'].hasError('required')">
+                                Required !!
+                            </mat-error>
+                            <mat-error *ngIf="ctrl['VehicleNo'].touched && ctrl['VehicleNo'].hasError('pattern')">
+                                Invalid !!
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-2">
+                        <mat-form-field class="full-width" *ngIf="ctrl['DispatchBy'].value==3"> 
+                            <mat-label>Bilty</mat-label>
+                            <input type="text" matInput formControlName="Bilty" (blur)="toUppper('Bilty')" autocomplete="off" maxlength="12" pattern="^[A-Za-z1-9].*">                     
+                            <mat-error *ngIf="ctrl['Bilty'].touched && ctrl['Bilty'].hasError('required')">
+                                Required !!
+                            </mat-error>
+                            <mat-error *ngIf="ctrl['Bilty'].touched && ctrl['Bilty'].hasError('pattern')">
+                                Invalid !!
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    
+                    <div class="col-md-2 px-0 pb-0">
+                        <div class="row px-0  mb-0">
+                            <div class="col-md-6 text-start">
+                                <button mat-raised-button color="lsgreen" [disabled]="frmDispatch.invalid"
+                                (click)="onSave()">Save</button>
+                            </div>
+                            <div class="col-md-6  px-0">
+                                <button type="button" mat-raised-button color="warn"
+                                    (click)="clearForm()" >Clear</button>
+                            </div>
+                        </div>                        
+                    </div>
+                </div>                      
+        </form>
+    </div>
+</div>
+
+

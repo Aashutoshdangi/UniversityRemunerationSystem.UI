@@ -1,0 +1,67 @@
+<div class="pt-3 mx-0" style="width: 100%;"><!--font-size: 13px;-->
+    <div class="col-md-12 px-0">
+        <!-- <h3>Allocatin Summary</h3> -->
+        <div class="row">
+            <div class="col-md-12 padding_0">
+                <div class="row text-center text-white fix_size">
+                    <div class="col-md-2">
+                        <div class="card" style="background-color: rgb(199, 150, 150);">
+                            <div class="card-header" >
+                                Created Bundles / Copies
+                            </div>
+                            <div class="card-body py-0">
+                                <h4 class="card-title"> {{dtSummary.CreatedBundles+' / '+dtSummary.CreatedCopies}}</h4><!--60 / 3700-->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card" style="background-color: rgb(218, 163, 230);">
+                            <div class="card-header" >
+                                Alloted Bundles / Copies
+                            </div>
+                            <div class="card-body py-0">
+                                <h4 class="card-title">  {{dtSummary.AllotedBundles+' / '+dtSummary.AllotedCopies}}</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card" style="background-color: rgb(250,193,122);">
+                            <div class="card-header">
+                                Pending Bundles / Copies
+                            </div>
+                            <div class="card-body py-0">
+                                <h4 class="card-title"> {{dtSummary.PendingBundles+' / '+dtSummary.PendingCopies}}</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card" style="background-color: rgb(122, 190, 122);">
+                            <div class="card-header" >
+                                Received Bundles /Copies
+                            </div>
+                            <div class="card-body py-0">
+                                <h4 class="card-title">  {{dtSummary.ReceivedBundles+' / '+dtSummary.ReceivedCopies}}</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card" style="background-color: rgb(153, 153, 240);">
+                            <div class="card-header">
+                                Paid Bundles / Copies
+                            </div>
+                            <div class="card-body py-0">
+                                <h4 class="card-title"> {{dtSummary.PaidBundles+' / '+dtSummary.PaidCopies}}</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 mt-5">
+                <h2 class="text-center bg-light" id="myh2">List</h2>
+<!-- <button mat-raised-button color="accent" (click)="test()">Test</button> -->
+            </div>
+        </div>
+    </div>
+</div>

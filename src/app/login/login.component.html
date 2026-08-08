@@ -1,0 +1,112 @@
+  <div class="row">
+    <div class="col-md-12 px-0">
+        <h2 class="bg-lsgreen text-center py-1">University Remuneration System</h2>
+        <!-- <app-header [head]="'University Remuneration System'"></app-header> -->
+    </div>
+  </div>
+  <div class="login_form_area">
+  <div class="row">
+    <div class="col-md-12">     
+        <img src='./assets//images/rmsms (1).png' class="center_img" />   
+    </div>
+    <div class="col-md-6">        
+        <div class="row">
+            <div class="col-md-6 offset-md-9 mt-2">
+                <div class="login-form">
+                <div class="row">
+                    <div class="col-md-1" >
+                        <button mat-icon-button color="accent" class="moveArrow" (click)="dtAcademicYear=[]">
+                            <mat-icon *ngIf="dtAcademicYear.length>0">arrow_back</mat-icon>
+                        </button>
+                    </div>
+                    <div class="col-md-10">
+                        <mat-icon class="mx-auto" style="font-size: 3rem !important;display: block;height: 40px;width: 40px;color: lightseagreen;">account_circle</mat-icon>           
+                        <div class="hl mt-2 ms-1" >{{dtAcademicYear.length>0?'Welcome':'Login'}}</div> 
+                    </div>
+                </div>
+                  <form [formGroup]="loginForm" novalidate *ngIf="dtAcademicYear.length==0">
+                    <!-- <div class="login-toggle-buttons mb-4">
+                      <button mat-raised-button color="primary" (click)="setLoginType('college')" [disabled]="loginType === 'college'">
+                        University Login
+                      </button> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                      <button mat-raised-button color="accent" (click)="setLoginType('nodal')" [disabled]="loginType === 'nodal'">
+                        Nodal Login
+                      </button>
+                    </div> -->
+                    <!-- Login Id Field -->
+                    <mat-form-field class="full-width">
+                      <mat-label>{{'College Login Id' }}</mat-label>
+                      <input type="email" name="LoginID"  (blur)="toUppper('LoginID')" matInput formControlName="LoginID"
+                        pattern="\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$" (blur)="onLoginIdChange()" />
+                      <mat-error align="end" *ngIf="f['LoginID'].touched && f['LoginID'].errors?.['required']">Required !!</mat-error>
+                      <mat-error align="end" *ngIf="f['LoginID'].touched && f['LoginID'].errors?.['pattern']">Invalid login id !!</mat-error>
+                    </mat-form-field>
+                  
+                    <!-- Password Field -->
+                    <mat-form-field class="full-width">
+                      <mat-label>Password</mat-label>
+                      <input [type]="isPass ? 'password' : 'text'" matInput formControlName="LoginPassword" />
+                      <mat-error align="end" *ngIf="f['LoginPassword']?.touched && f['LoginPassword']?.invalid">Required !!</mat-error>
+                      <button matSuffix mat-icon-button (click)="isPass = !isPass" type="button">
+                        <mat-icon>{{ isPass ? 'visibility' : 'visibility_off' }}</mat-icon>
+                      </button>
+                    </mat-form-field>
+                  
+                    <!-- Login Button -->
+                    <div class="form-group mt-3">
+                      <button mat-raised-button class="full-width" [disabled]="loginForm.invalid || !rippleHidden"
+                        color="success" (click)="login()">
+                        <!-- <mat-icon *ngIf="loginType === 'college'">school</mat-icon>
+                        <mat-icon *ngIf="loginType === 'nodal'">account_tree</mat-icon> -->
+                        Login
+                      </button>
+                    </div>
+                  </form>
+                  
+
+
+
+                <!-- <form  [formGroup]="loginForm" novalidate *ngIf="dtAcademicYear.length==0">
+                    <mat-form-field class="full-width" >
+                        <mat-label>Login Id</mat-label>
+                        <input type="email"  name="LoginID" matInput formControlName="LoginID" pattern="\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$" (blur)="onLoginIdChange()" />                                          
+                        <mat-error  align="end" *ngIf="f['LoginID'].touched && f['LoginID'].errors?.['required']">Required !!</mat-error>
+                        <mat-error  align="end" *ngIf="f['LoginID'].touched && f['LoginID'].errors?.['pattern']">Invalid login id !!</mat-error>
+                    </mat-form-field>
+                    <mat-form-field class="full-width">                        
+                        <mat-label>Password</mat-label >
+                        <input [type]="isPass?'password':'text'" matInput formControlName="LoginPassword"  />  
+                        <mat-error align="end" *ngIf="f['LoginPassword']?.touched && f['LoginPassword']?.invalid">Required !!</mat-error>
+                        <button matSuffix mat-icon-button (click)="isPass=isPass?false:true">
+                            <mat-icon>{{isPass?'visibility':'visibility_off'}}</mat-icon>
+                          </button>                   
+                    </mat-form-field>                                       
+                    <div class="form-group mt-3">
+                        <button mat-raised-button class="full-width" [disabled]="loginForm.invalid||rippleHidden==false" color="success" (click)="login()"><mat-icon><mat-spinner [hidden]="rippleHidden" diameter="20" color="accent"></mat-spinner></mat-icon>Login</button>
+                    </div>
+                    <div class="form-group mt-4">                     
+                    </div>
+                </form> -->
+                <form [formGroup]="frmAcademic" *ngIf="dtAcademicYear.length>0">
+                    <mat-form-field class="full-width">
+                        <mat-label >Academic Session</mat-label>
+                        <mat-select formControlName="AcademicYear" >
+                            <mat-option *ngFor="let item of dtAcademicYear;" [value]="item.AcademicYear" >{{item.AcademicSession}}</mat-option>
+                        </mat-select>
+                        <mat-error align="end" *ngIf="frmAcademic.controls['AcademicYear'].touched && frmAcademic.controls['AcademicYear'].hasError('required')" >Required !!</mat-error>
+                    </mat-form-field>
+                    <div class="form-group mt-3">
+                        <button mat-raised-button class="full-width" [disabled]="frmAcademic.controls['AcademicYear'].invalid" color="success" (click)="applySettings()"><mat-icon><mat-spinner [hidden]="rippleHidden" diameter="20" color="accent"></mat-spinner></mat-icon>Apply Setting</button>
+                    </div>
+                    <div class="form-group mt-4">                     
+                    </div>
+                </form>
+                <span [ngClass]="msg[1]>0?'text-success':'text-danger'">{{msg[0]}}</span>
+                </div>
+                
+            </div>
+        </div>
+    </div>    
+  </div>
+  </div>
+

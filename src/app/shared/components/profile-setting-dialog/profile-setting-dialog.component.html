@@ -1,0 +1,18 @@
+
+<h3  class="bg-lsgreen py-1 ps-3" style="margin:-24px -24px 0px -24px">Profile Settings</h3>
+<mat-dialog-content class="mat-typography py-2">
+   <section >
+    <div class="row">
+        <div class="col-md-6">
+            <mat-checkbox  color="warn" [(ngModel)]="this.session.IsDispatchRequired">Is Dispatch Required</mat-checkbox>
+        </div>
+        <div class="col-md-6">
+            <mat-checkbox  color="warn" [(ngModel)]="this.session.IsBundleMannual">Is Bundle Mannual</mat-checkbox>
+        </div>
+    </div>
+   </section>
+</mat-dialog-content>
+<mat-dialog-actions align="end" >
+    <button mat-raised-button [mat-dialog-close]="0" color="warn">Close</button>
+    <button mat-raised-button [mat-dialog-close]="1" color="lsgreen" (click)="SaveSettings()">Save</button>
+</mat-dialog-actions>

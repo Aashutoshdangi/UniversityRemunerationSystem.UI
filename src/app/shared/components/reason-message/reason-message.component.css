@@ -1,0 +1,60 @@
+/* message.component.scss */
+
+:host {
+    display: block;
+    padding: 10px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2d2d2d;
+  }
+  
+  mat-dialog-content {
+    background-color:white;; /* match .tbl-scroll background */
+    padding: 15px;
+    font-size: 15px;
+    border-radius: 8px;
+    color: #2d2d2d;
+  }
+  
+  mat-form-field {
+    width: 100%;
+    margin-top: 10px;
+    background: white;
+  }
+  
+  input[matInput] {
+    color: #2d2d2d;
+    font-size: 14px;
+    padding: 6px;
+    background: white;
+  }
+  
+  mat-dialog-actions {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  button[mat-button] {
+    margin-left: 8px;
+    background-color: #375786; /* your .mat-dark color */
+    color: white;
+    font-weight: bold;
+    border-radius: 4px;
+    padding: 4px 12px;
+  }
+  
+  button[mat-button]:hover {
+    background-color: #375786;
+  }
+  
+  /* Optional: transition for smooth effect */
+  button[mat-button], input[matInput] {
+    transition: all 0.2s ease-in-out;
+  }
+  /* ::ng-deep .mat-dialog-container{
+    transform: none !important;
+    background: #e3d283;
+    padding: 11px 24px !important;
+    overflow: hidden !important;
+}
+   */

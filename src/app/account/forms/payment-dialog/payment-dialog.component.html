@@ -1,0 +1,87 @@
+
+<h3  class="bg-lsgreen py-0 ps-3 text-center" style="margin:-24px -24px 0px -24px;font-size: 16px;">
+    <mat-icon class="me-2">payments</mat-icon>Payment
+</h3>
+<mat-dialog-content class="mat-typography py-2 pb-0 ">
+   <section >
+    <div class="row">
+        <form [formGroup]="frmPayment">
+            <div class="col-md-12 pb-0">
+                <div class="row">
+                    <div class="col-md-4">
+                        <mat-form-field class="full-width">
+                            <mat-label>Payment Date</mat-label>
+                            <input matInput [matDatepicker]="picker" formControlName="PaymentDate"  [max]="maxDate"><!--[disabled]="true"-->
+                            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                            <mat-datepicker #picker></mat-datepicker ><!-- [disabled]="false"-->
+                            <mat-error *ngIf="ctrl['PaymentDate'].touched && ctrl['PaymentDate'].hasError('required')">
+                                Required !!
+                            </mat-error>
+                            <mat-error *ngIf="ctrl['PaymentDate'].touched && ctrl['PaymentDate'].hasError('matDatepickerMax')">
+                                Invalid payment date !!
+                            </mat-error>
+                            <!-- <mat-hint>{{ctrl['PaymentDate'].errors|json}}</mat-hint> -->
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-4">
+                        <mat-form-field class="full-width">
+                            <mat-label>Payment Mode</mat-label>
+                            <!-- <input type="text" matInput formControlName="DispatchBy" (blur)="toUppper('DispatchBy')" autocomplete="off" maxlength="15" pattern="^[A-Za-z1-9].*"> -->
+                            <mat-select  formControlName="PaymentMode">
+                                <mat-option value="ONLINE">ONLINE</mat-option>
+                                <mat-option value="OFFLINE">OFFLINE</mat-option>                                
+                            </mat-select>  
+                            <mat-error *ngIf="ctrl['PaymentMode'].touched && ctrl['PaymentMode'].hasError('required')">
+                                Required !!
+                            </mat-error>                          
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-4">
+                        <mat-form-field class="full-width"> 
+                            <mat-label>Payment No.</mat-label>                            
+                            <input type="text" matInput formControlName="PaymentNo" autocomplete="off" maxlength="12" pattern="^[A-Za-z0-9].*">                     
+                            <mat-error *ngIf="ctrl['PaymentNo'].touched && ctrl['PaymentNo'].hasError('required')"><!--(blur)="toUppper('Bilty')"-->
+                                Required !!
+                            </mat-error>
+                            <mat-error *ngIf="ctrl['PaymentNo'].touched && ctrl['PaymentNo'].hasError('pattern')">
+                                Invalid !!
+                            </mat-error>
+                        </mat-form-field>
+                    </div>                   
+                </div>
+                <div class="row pb-0">
+                    <div class="col-md-4">
+                        <mat-form-field class="full-width"> 
+                            <mat-label>Amount</mat-label>
+                            <mat-icon matPrefix>currency_rupee</mat-icon>
+                            <input type="text" matInput formControlName="Amount" autocomplete="off" maxlength="12" pattern="^[A-Za-z1-9].*">                     
+                            <mat-error *ngIf="ctrl['Amount'].touched && ctrl['Amount'].hasError('required')"><!--(blur)="toUppper('Bilty')"-->
+                                Required !!
+                            </mat-error>
+                            <mat-error *ngIf="ctrl['Amount'].touched && ctrl['Amount'].hasError('pattern')">
+                                Invalid !!
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-8">
+                        <mat-form-field class="full-width"> 
+                            <mat-label>Remark</mat-label>
+                            <input type="text" matInput formControlName="Remark" autocomplete="off" maxlength="50">                     
+                            <mat-error *ngIf="ctrl['Remark'].touched && ctrl['Remark'].hasError('required')"><!--(blur)="toUppper('Bilty')"-->
+                                Required !!
+                            </mat-error>
+                            <mat-error *ngIf="ctrl['Remark'].touched && ctrl['Remark'].hasError('pattern')">
+                                Invalid !!
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+   </section>
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="pb-3" style="min-height: 15px;">
+    <button mat-raised-button [disabled]="frmPayment.invalid" (click)="onSavePayment()" color="lsgreen">Save</button>
+    <button mat-raised-button [mat-dialog-close]="Result" color="warn">Close</button>
+</mat-dialog-actions>

@@ -1,0 +1,12 @@
+.yellow-cell {
+    background-color: rgb(71, 67, 1);
+  }
+  
+  .green-cell {
+    background-color: rgb(10, 68, 10);
+  }
+  th.mat-header-cell {
+    color: white;
+    background-color: #033a37;
+    height: 30px;
+}

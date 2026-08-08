@@ -1,0 +1,38 @@
+
+<div class="row">
+    <div class="col-md-12 col-sm-12">
+        <h3 mat-dialog-title class="text-center bg-lsgreen py-1" style="margin: -24px -24px 20px -24px;">Import Excel</h3>
+        <form class="change-password" name="form" #cpForm="ngForm" novalidate>
+            <mat-dialog-content style="max-width: 810px;width:650px;min-height: fit-content;">
+                <div class="row">
+                    <div class="col-md-12 text-center  py-0">
+                        <mat-label>Exam Name : </mat-label>
+                        <mat-label class="text-success"> {{data.ExamName}}</mat-label>
+                       
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <span (click)="upFile.value=''">
+                            <input mat-raised-button type="file" (change)="ReadFile($event)" #upFile accept=".xlsx">                           
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-9  pt-2">
+                        <span [ngClass]="msg[1]==0?'text-danger':'text-success'">{{msg[0]}}</span>
+                    </div>
+                    <div class="col-md-3 px-0">
+                        <button mat-raised-button color="primary" (click)="ImportExcel()"
+                            [disabled]="isFileSelected==false">Upload</button>
+                        <button mat-raised-button color="lsgreen" class="mx-1" hidden [disabled]="isImported==false">Transfer</button>
+                        <button mat-raised-button [mat-dialog-close]="isSuccess" color="warn" class="mx-1">Close</button>
+                    </div>
+                </div>
+            </mat-dialog-content>
+            <!-- <mat-dialog-actions style="justify-content: center;align-items:center;display: flex;">                            
+            </mat-dialog-actions> -->
+        </form>
+    </div>
+</div>
+

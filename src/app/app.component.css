@@ -1,0 +1,17 @@
+
+  
+
+
+  .successMsg{
+    color: green;
+  }
+  .failMsg{
+    color: red;    
+  }
+
+
+
+
+  .container-fluid{
+    margin: 0px !important;    
+  }

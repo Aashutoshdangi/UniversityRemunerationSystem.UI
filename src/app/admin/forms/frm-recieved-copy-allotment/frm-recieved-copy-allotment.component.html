@@ -1,0 +1,258 @@
+
+
+
+
+<form [formGroup]="frmRecievedCopy" (submit)="SaveNodal();" novalidate ><!-- #userFrm="ngForm"  (submit)="userFrm.invalid?false:SaveUser(userFrm);"-->
+    <div class="row mx-2" >
+       <div class="col-md-4">
+            <div class="usertype">
+            <mat-form-field class="full-width input_padding" style="margin-top: 10px;">
+                <mat-label>College Name Wise</mat-label>  
+                     
+                <mat-select (selectionChange)="filterCollegeType($event)"  required formControlName="CollegeTypeID"  >  
+                 
+                    <mat-option *ngFor="let type of TblNodalCollege" [value]="type.CollegeID">
+                        {{type.CollegeName}}
+                    </mat-option>
+                </mat-select>                   
+                <mat-error *ngIf="frm['CollegeTypeID']?.touched && frm['CollegeTypeID'].errors">Required !!</mat-error>
+            </mat-form-field>
+        
+        </div>
+
+        
+        </div>
+        <div class="col-md-4" style="padding-block: 15px;
+        margin-left: 16px; margin-top: 7px ">
+            <!-- <button  color="primary"> Search</button> -->
+            <button type="button"  mat-raised-button color="warn" (click)="clearForm();" >Clear</button>
+            <button style="margin-left: 30px;"  type="button"  mat-raised-button color="accent"   (click)="exportToExcel()">  {{ Collegefilter ? 'College Wise ' : 'All ' }}  Excel Download</button>
+
+        </div>
+        
+    </div>
+    </form>
+    <h3 class="text-center bg-lsgreen py-0 " style="margin-top: 11px; "><mat-icon class="align-middle">map</mat-icon>&nbsp;&nbsp; Copy Allotment Summary</h3>
+
+    <div class="row py-1 mixcolor"   style="width: 100%;margin-left: 1px; margin-bottom: -12px;">
+      
+        <!-- style="background-color: #81b164"  -->
+        <div class="col-md-6 mt-2 " >
+            <div class="d-flex align-items-center justify-content-between">
+              
+              <!-- Heading on the left  mb-0 me-3-->
+              <h3 class=" text-white">
+                {{ Collegefilter ? 'College Wise ' : 'All ' }}CopyBundle
+              </h3>
+          
+              <!-- Radio buttons on the right -->
+              <mat-radio-group
+                aria-label="Select an option"
+                name="DontRefresh"
+                color="accent"
+                value="1"
+                (change)="onRdbChange($event)"
+                class="d-flex gap-3"
+              >
+                <mat-radio-button value="1">All</mat-radio-button>
+                <mat-radio-button value="2">Pending</mat-radio-button>
+                <mat-radio-button value="3">Submitted</mat-radio-button>
+              </mat-radio-group>
+          
+            </div>
+          </div>
+          
+          <!-- style="background-color: rgb(1 175 166); " -->
+
+        <div class="col-md-6 mt-2" >
+            <h3 class="px-2 my-1 text-white ">  Recieved </h3>
+        </div>
+    </div>
+
+
+    <div class="row mt-2 ms-0" >
+        <div class="col-md-6  px-0 tbl-scroll" >
+
+
+            <div class="row py-1" hidden="true" style="width: 100%;">
+                <div class="col-md-6 py-0">
+                    <h3 class="px-4 my-1 text-white">{{Collegefilter?'College Wise ':'All '}}CopyBundle </h3>
+                </div>
+                <div class="col-md-6" style=" margin-top: 7PX;">
+                    <mat-radio-group aria-label="Select an option" #radioGroupRef   name="DontRefresh" color="accent" value="1"  (change)="onRdbChange($event)"
+                       >
+                        <mat-radio-button value="1">All</mat-radio-button>&nbsp;
+                        <mat-radio-button value="2" class="mx-2">Pending</mat-radio-button>&nbsp;
+                        <mat-radio-button value="3">Submited</mat-radio-button>&nbsp;
+                    </mat-radio-group>
+                </div>
+            </div>
+
+
+            <!-- <h3 class="px-4 my-1 text-white">  {{Collegefilter? 'College Wise':'All'}}  CopyBundle Status    </h3> -->
+
+
+
+            <!-- <div class="row py-2" style="width: 100%;"> -->
+            <table [ngClass]="'table table-bordered'" mat-table [dataSource]="dtAllotmentSentbynodal" style="background-color: transparent;">                           
+                <!-- Sr.No.-->
+                <ng-container matColumnDef="Sr.No." >
+                    <th width="10%" mat-header-cell *matHeaderCellDef> Sr.No. </th>
+                    <td mat-cell *matCellDef="let element;let i=index"> {{i+1}} </td>
+                </ng-container>
+                <!-- ExamName -->
+                <ng-container matColumnDef="AllotmentNo" >
+                    <th  width="14%" mat-header-cell *matHeaderCellDef> Allotment No. </th>
+                    <td mat-cell *matCellDef="let element;"> {{element.AllotmentNo}} </td>
+                </ng-container>                 
+                <!-- Subject -->
+                <ng-container matColumnDef="SubjectDesc">
+                    <th  width="20%" mat-header-cell *matHeaderCellDef> Subject </th>
+                    <td mat-cell *matCellDef="let element"> {{element.SubjectDesc}} </td>
+                </ng-container>
+                 <!-- ThPaperNo -->
+                 <ng-container matColumnDef="BundleCode">
+                    <th  width="12%" mat-header-cell *matHeaderCellDef> Bundle No. </th>
+                    <td mat-cell *matCellDef="let element"> {{element.BundleCode}} </td>
+                </ng-container>                        
+                <!-- NoOfCopiesInBundle -->
+                <!-- <ng-container matColumnDef="NoOfCopiesInBundle">
+                    <th width="60" mat-header-cell *matHeaderCellDef> No. Of Copies </th>
+                    <td mat-cell *matCellDef="let element"> {{element.NoOfCopiesInBundle}} </td>
+                </ng-container> -->
+                <!-- NoOfCopiesInBundle -->
+                <!-- <ng-container matColumnDef="Status">
+                    <th width="100" mat-header-cell *matHeaderCellDef> Status </th>
+                    <td mat-cell *matCellDef="let element"> {{element.IsAlloted==true && element.IsReceived==false &&element.IsSubmitted==false?'Alloted But Not Received':'ds'}} </td>
+                </ng-container>            -->
+                <!-- Accept -->
+                <ng-container matColumnDef="Action">
+                    <th width="15%" mat-header-cell *matHeaderCellDef style="text-align: center;padding-right: 0;"> Action </th>
+                    <td width="15%" mat-cell *matCellDef="let element" style="text-align: center;padding-right: 0;">
+                        <button mat-icon-button (click)="view(element)"  class="edit_pencil_icon">
+                           <mat-icon   style="color:#2156bbe0;" matTooltip="View">visibility</mat-icon>                        
+                       </button>
+                        <button class="edit_pencil_icon" color="dark" mat-icon-button  [disabled]="element.IsSend==true ? false: true" (click)="receive(element)">
+                            <mat-icon  [matTooltip]="session.IsDispatchRequired==true && element.DispatchInd==0?'Not Dispatched by University':'Receive now'">task</mat-icon>                        
+                        </button>                 
+                      
+                    </td>
+                                  
+                </ng-container>  
+                <ng-container matColumnDef="Status">
+                    <th  width="20%" mat-header-cell *matHeaderCellDef>Status</th>
+                    <td mat-cell *matCellDef="let element">
+                        <!-- {{element.IsUnversityCheckedRecieved == true? ' Completed ':'Pending'}}  -->
+                         {{ element.IsAlloted==true && element.IsReceived==false && element.IsSubmitted==false && element.IsNodalRecieved==false && element.IsSend==false ? 'Allotment' :
+                            element.IsAlloted==true && element.IsReceived==true && element.IsSubmitted==false && element.IsNodalRecieved==false && element.IsSend==false ? 'Received (Prof)' :
+                            element.IsAlloted==true && element.IsReceived==true && element.IsSubmitted==true && element.IsNodalRecieved==false && element.IsSend==false  ? 'Send (Nodal)' :
+                            element.IsAlloted==true && element.IsReceived==true && element.IsSubmitted==true && element.IsNodalRecieved==true && element.IsSend==false  ? 'Received (Nodal)' :
+                            element.IsAlloted==true && element.IsReceived==true && element.IsSubmitted==true && element.IsNodalRecieved==true && element.IsSend==true  ? 'Submited' : 'Pending'
+
+                         }}
+                                            
+                    </td>
+                </ng-container>  
+                                  
+                <tr mat-header-row *matHeaderRowDef="AllotmentRecievedColumns;sticky:true" style="height: 30px;background-color: aquamarine; font-weight: bold;" ></tr>
+                <tr mat-row class="text-white" *matRowDef="let row; columns: AllotmentRecievedColumns;" style="height: 30px;background-color:transparent;" ></tr>                
+    
+                <tr class="mat-row" *matNoDataRow >
+                    <td class="mat-cell" colspan="6">No record found</td>
+                </tr>
+            </table>
+            <!-- <mat-paginator [pageSizeOptions]="[5, 10, 20]"
+                               showFirstLastButtons
+                               aria-label="Select page of periodic elements">
+                </mat-paginator> -->
+        <!-- </div> -->
+    </div>
+    
+   <!-- <div class="col-md-2"> 
+
+   </div> -->
+
+        <div class="col-md-6 px-0 tbl-scroll" style="background-color: rgb(1 175 166); ;min-height: 570px;overflow-y: auto;">
+            <!-- <span>  <h3 class="px-4 my-1 text-white">Received</h3> (change)="onRdbChange($event)"  </span> -->
+            <h3 hidden="true" class="px-4 my-1 text-white">  Recieved </h3>
+    
+            <!-- <mat-checkbox class="mt-13" [checked]="EnableMarksPunching"  #cbk>Enable Marks Punching </mat-checkbox>  -->
+             <table width="100%" class="table table-bordered" mat-table [dataSource]="ReceivedDataSource" style="background-color:transparent;">                           
+                 <!-- Sr.No.-->
+                 <ng-container matColumnDef="Sr.No." >
+                     <th width="10%" mat-header-cell *matHeaderCellDef>Sr.No.</th>
+                     <td mat-cell *matCellDef="let element;let i=index"> {{i+1}} </td>
+                 </ng-container>
+                 <!-- ExamName -->
+                 <ng-container matColumnDef="AllotmentNo">
+                     <th width="17%" mat-header-cell *matHeaderCellDef>Allotment No.</th>
+                     <td style="line-break: anywhere;" mat-cell *matCellDef="let element;"> {{element.AllotmentNo}} </td>
+                 </ng-container>                 
+                  <!-- Subject -->
+                  <ng-container matColumnDef="SubjectDesc">
+                     <th width="30%" mat-header-cell *matHeaderCellDef>Subject</th>
+                     <td style="line-break: anywhere;"mat-cell *matCellDef="let element"> {{element.SubjectDesc}} </td>
+                 </ng-container>
+                  <!-- ThPaperNo -->
+                  <ng-container matColumnDef="BundleCode">
+                     <th width="14%" mat-header-cell *matHeaderCellDef>Bundle No.</th>
+                     <td align="center" style="line-break: anywhere;" mat-cell *matCellDef="let element"> {{element.BundleCode}} </td>
+                 </ng-container>                        
+                 <!-- NoOfCopiesInBundle -->
+                 <!-- <ng-container matColumnDef="NoOfCopiesInBundle">
+                     <th width="60" mat-header-cell *matHeaderCellDef> No. Of Copies </th>
+                     <td mat-cell *matCellDef="let element"> {{element.NoOfCopiesInBundle}} </td>
+                 </ng-container> -->
+                 <!-- NoOfCopiesInBundle -->
+                     
+                 <!-- Action -->
+                 <!-- <ng-container matColumnDef="Action">
+                     <th width="10%" mat-header-cell *matHeaderCellDef>Action</th>
+                     <td mat-cell *matCellDef="let element">
+     
+                       [disabled]="element.PunchedCnt==0"  [disabled]="element.IsSubmitted == true ? true:false"  
+                         <button  class="edit_pencil_icon " color="warn" mat-icon-button  
+                            matTooltip="Submit to University">
+                             <mat-icon  style="color:rgb(15 78 135);"   class="icon-submit" >task</mat-icon>
+                         </button>
+                     </td>
+                 </ng-container>    -->
+                 <ng-container matColumnDef="Action">
+                    <th width="90" mat-header-cell *matHeaderCellDef style="text-align: center;padding-right: 0;"> Action </th>
+                    <td width="90" mat-cell *matCellDef="let element" style="text-align: center;padding-right: 0;">
+                        <button mat-icon-button (click)="view(element)"  class="edit_pencil_icon">
+                           <mat-icon   style="color:#2156bbe0;" matTooltip="View">visibility</mat-icon>                        
+                       </button>
+                        <!-- <button class="edit_pencil_icon" color="dark" mat-icon-button  [disabled]="element.IsAlloted==true && session.IsDispatchRequired==true && element.DispatchInd==0" (click)="receive(element)">
+                            <mat-icon  [matTooltip]="session.IsDispatchRequired==true && element.DispatchInd==0?'Not Dispatched by University':'Receive now'">task</mat-icon>                        
+                        </button>                  -->
+                        <!-- <button mat-icon-button color="warn" aria-label="Reject"  (click)="Reject(element)">
+                            <mat-icon   [matTooltip]="'Reject'">cancel</mat-icon>
+                          </button> -->
+                         
+                    </td>
+                                  
+                </ng-container>  
+
+
+                 <ng-container matColumnDef="Status">
+                    <th  width="15%" mat-header-cell *matHeaderCellDef>Status</th>
+                    <td mat-cell *matCellDef="let element">
+                         {{  element.IsPaid == true ? 'Paid':'Unpaid' }} 
+                        </td>
+                </ng-container>  
+                 <tr mat-header-row *matHeaderRowDef="ReceivedColumns;sticky:true;"  style="height: 30px;background-color: aquamarine; font-weight: bold;" ></tr>
+                 <tr    mat-row *matRowDef="let row; columns: ReceivedColumns;" class="element-row"    style="height: 30px;" ></tr>                
+     
+                
+     
+                 <tr class="mat-row" *matNoDataRow>
+                     <td class="mat-cell" colspan="6">No record found</td>
+                 </tr>
+             </table>
+             <!-- <mat-paginator [pageSizeOptions]="[5, 10, 20]"
+                                showFirstLastButtons
+                                aria-label="Select page of periodic elements">
+                 </mat-paginator> -->
+         </div>
+

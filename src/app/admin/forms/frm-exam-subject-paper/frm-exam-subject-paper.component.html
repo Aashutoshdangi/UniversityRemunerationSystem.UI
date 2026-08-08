@@ -1,0 +1,345 @@
+<div class="row  pb-0 px-0" style="width: 100%;">
+    <div class="col-md-12 mx-3 bg-light mt-3 border" >
+        <h3 class="text-center py-0 bg-lsgreen" style="margin:auto -12px ;"><mat-icon class="align-middle">library_add</mat-icon>&nbsp;&nbsp;Create Exam</h3>
+        <form name="form" [formGroup]="frmGroup" #Frm="ngForm" novalidate >
+            <div class="row pt-2 pb-3">               
+                <div class="col-md-4">
+                    <ng-multiselect-dropdown [disabled]="ddlSearchDisable" formControlName="ExamCD" [placeholder]="ddlExamPlaceholder"
+                        [settings]="ddlSearchSettings()" [data]="dropdownList" ><!--[(ngModel)]="selectedItems"-->  
+                    </ng-multiselect-dropdown>
+                </div>               
+                <div class="col-md-1">
+                    <button mat-raised-button color="primary"   (click)="displayExam(Frm.value.ExamCD[0].item_id);univSubCode.focus();"
+                       [disabled]="Frm.value.ExamCD==0 ||Frm.value.ExamCD==null||Frm.value.ExamCD==undefined" >Display</button>
+                </div>                
+                <div class="col-md-4">
+                    <small class="text-danger">* Only for updatation click on display button. <br/>
+                    * Create Subject & Theory Paper After Display button.</small>
+                </div>                
+                <div class="col-md-1">                
+                    <button mat-raised-button color="accent"  (click)="downloadExcel()"
+                       [disabled]="frmctrl.ExamName.invalid
+                       ||frmctrl.invalid
+                       ||frmctrl.CourseType.invalid
+                       ||frmctrl.ExamNo.invalid
+                       ||frmctrl.FinalYearInd.invalid">
+                        <mat-icon matTooltip="Download Excel File Structure">download</mat-icon>
+                    </button>
+                </div>
+                <div class="col-md-1 px-0">                                        
+                    <button mat-raised-button matTooltip="Import Excel File."  color="primary"  
+                    [disabled]="(frmctrl.ExamName.invalid)||( frmctrl.ExamShortName.invalid)||(frmctrl.RefExamCode.invalid)
+                    ||frmctrl.invalid
+                    ||frmctrl.CourseType.invalid
+                    ||frmctrl.ExamNo.invalid
+                    ||frmctrl.FinalYearInd.invalid" (click)="openImportDialog()" >Import</button>
+                </div>
+                <div class="col-md-1 px-0">                    
+                    <button mat-raised-button color="lsgreen" (click)="Transfer()" class="px-2" [disabled]="dtImportedFilteredPaper.length==0" >Transfer</button>
+                </div>
+            </div>
+            <div class="row ">
+                <div class="row">
+                    <div class="col-md-2 width_1">
+                        <mat-form-field class="full-width">
+                            <mat-label>Exam Type</mat-label>
+                            <mat-select formControlName="ExamType"(selectionChange)="onExamTypeChange()"
+                             name="ExamType" [required]="true" [disabled]="frmctrl.ExamCD.value>0">
+                                <mat-option [value]="1">Yearly</mat-option>
+                                <mat-option [value]="2">Semester</mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="frmctrl.ExamType.touched && frmctrl.ExamType.errors?.required" >Required !!</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-2 width_135">
+                        <mat-form-field class="full-width ">
+                            <mat-label>Course Type</mat-label>
+                            <mat-select formControlName="CourseType" 
+                            name="CourseType" [required]="true" [disabled]="frmctrl.ExamCD.value>0">
+                                <mat-option [value]="1">UG</mat-option>
+                                <mat-option [value]="2">PG</mat-option>
+                                <mat-option [value]="3">UTG</mat-option>
+                                <mat-option [value]="4">PROF</mat-option>
+                                <mat-option [value]="5">DIP</mat-option>
+                                <mat-option [value]="6">ENGG</mat-option>
+                                <mat-option [value]="7">MEDICAL</mat-option>
+                                <mat-option [value]="8">PHD</mat-option>
+                                <mat-option [value]="9">M.PHIL.</mat-option>        
+                            </mat-select>
+                            <mat-error *ngIf="frmctrl.CourseType.touched && frmctrl.CourseType.errors?.required" >Required !!</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-1 width_1">
+                        <mat-form-field class="full-width ">
+                            <mat-label>Exam No.</mat-label>
+                            <mat-select formControlName="ExamNo" name="ExamNo" [required]="true" 
+                            [disabled]="frmctrl.ExamCD.value>0">
+                                <mat-option *ngFor="let exno of arrExamNo" [value]="exno">{{exno}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="frmctrl.ExamNo.touched && frmctrl.ExamNo.errors?.required" >Required !!</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-1 width_1">
+                        <mat-form-field class="full-width">
+                            <mat-label>Final Year</mat-label>
+                            <mat-select formControlName="FinalYearInd" 
+                            name="FinalYearInd" [required]="true" [disabled]="frmctrl.ExamCD.value>0">
+                                <mat-option [value]="true">Yes</mat-option>
+                                <mat-option [value]="false">No</mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="frmctrl.FinalYearInd.touched && frmctrl.FinalYearInd.errors?.required" >Required !!</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>Exam Name</mat-label>
+                            <input type="text" matInput formControlName="ExamName" name="ExamName" (blur)="toUppper('ExamName')" id="ExamName" maxlength="79" #exname
+                                required  [readonly]="frmctrl.ExamCD.value>0" autocomplete="off"> <!--pattern="[A-Za-z .-]*" (keypress)="validateKey($event,'[A-Za-z .-]')"-->
+                                <mat-error *ngIf="frmctrl.ExamName.touched && frmctrl.ExamName.errors?.required">
+                                    Required !!</mat-error>
+                                    <!-- <mat-hint class="text-danger" *ngIf="frmctrl.ExamName.touched && frmctrl.ExamName.errors?.pattern">
+                                        Only Alphabets,space,dot(.) and - sysbols are allowed !!</mat-hint>                             -->
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-2 width_140 px-0">
+                        <mat-form-field class="full-width">
+                            <mat-label>Exam Short Name</mat-label>
+                            <input type="text" matInput formControlName="ExamShortName" (blur)="toUppper('ExamShortName')" name="ExamShortName" 
+                                maxlength="20" [readonly]="frmctrl.ExamCD.value>0" autocomplete="off"> <!--pattern="[A-Za-z .-]*" (keypress)="validateKey($event,'[A-Za-z .-]')"-->
+                            <mat-error *ngIf="frmctrl.ExamShortName.touched && frmctrl.ExamShortName.errors?.required">
+                                Required !!</mat-error>
+                            <mat-error *ngIf="frmctrl.ExamShortName.touched && frmctrl.ExamShortName.errors?.maxlength">
+                                    Maximum 20 characters allowed!!</mat-error>                                
+                            <!-- <mat-hint class="text-danger" *ngIf="frmctrl.ExamShortName.touched && frmctrl.ExamShortName.errors?.pattern">
+                                Only Alphabets,space,dot(.) and - sysbols are allowed !!</mat-hint> -->
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-2 width_135">
+                        <mat-form-field class="full-width">
+                            <mat-label>Reference Code</mat-label>
+                            <input type="text" matInput formControlName="RefExamCode" (blur)="toUppper('RefExamCode')" name="RefExamCode" maxlength="9"
+                                pattern="[A-Za-z0-9]*" [readonly]="frmctrl.ExamCD.value>0" (keypress)="validateKey($event,'[A-Za-z0-9]')"
+                                autocomplete="off">
+                            <mat-error *ngIf="frmctrl.RefExamCode.touched && frmctrl.RefExamCode.errors?.required">
+                                Required !!</mat-error>
+                                <mat-error *ngIf="frmctrl.RefExamCode.touched && frmctrl.RefExamCode.errors?.maxlength">
+                                    Maximum 9 characters allowed!!</mat-error>
+                                <mat-error *ngIf="frmctrl.RefExamCode.touched && frmctrl.RefExamCode.errors?.pattern">
+                                    Invalid Reference Exam Code!!</mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>Subject Code</mat-label>
+                            <input type="text" matInput formControlName="UnivSubCode" (blur)="toUppper('UnivSubCode')"  name="UnivSubCode" maxlength="9" 
+                                required pattern="^(?!0.*$).*" (keypress)="validateKey($event,'[A-Za-z0-9\-]')" #univSubCode
+                                [readonly]="frmctrl.TotalThPaper.value>1 && enableSub==false?true:false" autocomplete="off">
+                            <mat-hint class="text-danger" *ngIf="frmctrl.UnivSubCode.touched && frmctrl.UnivSubCode.errors?.required">
+                                Required !!</mat-hint>
+                                <mat-hint class="text-danger" *ngIf="frmctrl.UnivSubCode.touched && frmctrl.UnivSubCode.errors?.pattern">
+                                    Invalid Subject Code !!</mat-hint>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>Subject Name</mat-label>
+                            <input type="text"  matInput formControlName="SubjectName" (blur)="toUppper('SubjectName')"  name="SubjectName" maxlength="99"
+                                required [readonly]="frmctrl.TotalThPaper.value>1 && enableSub==false?true:false"
+                                autocomplete="off"><!--pattern="^[A-Za-z0-9 ]*$"-->
+                            <mat-hint class="text-danger" *ngIf="frmctrl.SubjectName.touched && frmctrl.SubjectName.errors?.required">
+                                Required !!</mat-hint>
+                            <mat-hint class="text-danger" *ngIf="frmctrl.SubjectName.touched && frmctrl.SubjectName.errors?.pattern">
+                                Invalid Subject Code !!</mat-hint>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>Subject Short Name</mat-label>
+                            <input type="text"  matInput formControlName="SubjectShortName"  (blur)="toUppper('SubjectShortName')"  name="SubjectShortName"
+                                maxlength="19" autocomplete="off"
+                                [readonly]="frmctrl.TotalThPaper.value>1&& enableSub==false?true:false"><!--pattern="[A-Za-z .-]*" (keypress)="validateKey($event,'[A-Za-z .-]')"-->
+                                <mat-hint class="text-danger" *ngIf="frmctrl.SubjectShortName.touched && frmctrl.SubjectShortName.errors?.required">
+                                    Required !!</mat-hint>
+                                <mat-hint class="text-danger" *ngIf="frmctrl.SubjectShortName.touched && frmctrl.SubjectShortName.errors?.pattern">
+                                    Invalid Subject short name !!</mat-hint>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>Total Theory Paper</mat-label>
+                            <input type="text" matInput formControlName="TotalThPaper" name="TotalThPaper"  maxlength="1" 
+                            required pattern="^[1-6]*$" (keypress)="validateKey($event,'[0-9]')" autocomplete="off">
+                            <mat-error *ngIf="frmctrl.TotalThPaper.touched && frmctrl.TotalThPaper.errors?.required">
+                                Required !!</mat-error>
+                                <mat-error *ngIf="frmctrl.TotalThPaper.touched && frmctrl.TotalThPaper.errors?.maxlength">
+                                   Maximum 1 characters allowed!!</mat-error>
+                            <mat-error *ngIf="frmctrl.TotalThPaper.touched && frmctrl.TotalThPaper.errors?.pattern">
+                                Invalid Total Theory Paper Number !!</mat-error>
+                                <!-- <mat-error *ngIf="frmctrl.TotalThPaper.touched && frmctrl.TotalThPaper.errors?.max">
+                                    Maximum 6 Theory Paper allowed within subject !!</mat-error> -->
+                        </mat-form-field>
+                    </div>
+                                       
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>Theory Paper Name</mat-label>
+                            <input type="text" matInput formControlName="ThPaperDesc"  (blur)="toUppper('ThPaperDesc')" name="ThPaperDesc" maxlength="99"
+                            [required]="frmctrl.TotalThPaper.value==1?false:true"  autocomplete="off"> <!--pattern="[A-Za-z .-]*" (keypress)="validateKey($event,'[A-Za-z .-]')"-->
+                            <mat-hint class="text-danger" *ngIf="frmctrl.ThPaperDesc.touched && frmctrl.ThPaperDesc.errors?.required">
+                                Required !!</mat-hint>
+                            <mat-hint class="text-danger" *ngIf="frmctrl.ThPaperDesc.touched && frmctrl.ThPaperDesc.errors?.pattern">
+                                Invalid Theory Paper name !!</mat-hint>
+                        </mat-form-field>
+                    </div> 
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>Theory Paper No</mat-label>
+                            <input type="text" matInput formControlName="ThPaperNo" name="ThPaperNo" pattern="[1-9]\d*"
+                                maxlength="1" [required]="frmctrl.TotalThPaper.value==1?false:true" 
+                                (keypress)="validateKey($event,'[0-9]')" autocomplete="off"> 
+                                <mat-hint class="text-danger" *ngIf="frmctrl.ThPaperNo.touched && frmctrl.ThPaperNo.errors?.required">
+                                    Required !!</mat-hint>                                    
+                                <mat-hint class="text-danger" *ngIf="frmctrl.ThPaperNo.touched && frmctrl.ThPaperNo.errors?.pattern">
+                                    Invalid Theory Paper No. !!</mat-hint>
+                                    <mat-hint class="text-danger" *ngIf="number(frmctrl.ThPaperNo.value)>number(frmctrl.TotalThPaper.value);">
+                                        Greater theory paper no. !!</mat-hint>                          
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-3">
+                        <mat-form-field class="full-width">
+                            <mat-label>Maximum Marks</mat-label>
+                            <input type="text" matInput formControlName="MaxMarks" name="MaxMarks" maxlength="3" pattern="^[1-9][0-9]*$"
+                                required (keypress)="validateKey($event,'[0-9]')" autocomplete="off">
+                                <mat-hint class="text-danger" *ngIf="frmctrl.MaxMarks.touched && frmctrl.MaxMarks.errors?.required">
+                                    Required !!</mat-hint>
+                                <mat-hint class="text-danger" *ngIf="frmctrl.MaxMarks.touched && frmctrl.MaxMarks.errors?.pattern">
+                                    Invalid Maximum Marks !!</mat-hint> 
+                        </mat-form-field>
+                    </div>
+                    <!-- <div class="col-md-2">
+                        <mat-form-field class="full-width">
+                            <mat-label>Minimun Marks</mat-label>
+                            <input type="text" matInput formControlName="MinMarks" name="MinMarks" maxlength="3" pattern="[0-9]*"
+                                required (keypress)="validateKey($event,'[0-9]')">
+                                <mat-hint class="text-danger" *ngIf="frmctrl.MinMarks.touched && frmctrl.MinMarks.errors?.required">
+                                    Required !!</mat-hint>
+                                <mat-hint class="text-danger" *ngIf="frmctrl.MinMarks.touched && frmctrl.MinMarks.errors?.pattern">
+                                    Invalid Minimun Marks !!</mat-hint> 
+                        </mat-form-field>
+                    </div> -->
+                    <div class="col-md-2">
+                        <mat-form-field class="full-width">
+                            <mat-label>Rate Per Copy</mat-label>
+                            <input type="text" matInput formControlName="AmtPerCopy" name="AmtPerCopy" maxlength="5" pattern="^(?:1|[1-9]\d*)(?:\.(?!.*000)\d+)?$"
+                                required (keypress)="validateKey($event,'[0-9.]')" autocomplete="off">
+                                <mat-hint class="text-danger" *ngIf="frmctrl.AmtPerCopy.touched && frmctrl.AmtPerCopy.errors?.required">
+                                    Required !!</mat-hint>
+                                <mat-hint class="text-danger" *ngIf="frmctrl.AmtPerCopy.touched && frmctrl.AmtPerCopy.errors?.pattern">
+                                    Invalid amount !!</mat-hint>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-1">
+                        <button mat-raised-button color="primary" class="w-100 px-0"
+                            (click)="isAdd?AddSubject(Frm.value):UpdateSubject(Frm.value)"
+                            [disabled]="Frm.invalid||number(frmctrl.ThPaperNo.value)>number(frmctrl.TotalThPaper.value)">{{(isAdd?'Add':'Update').trim()}}</button>                        
+                    </div>
+                </div>
+            </div>
+            <!-- table -->
+            <div class="row">
+                <div class="col-md-12 offset-md-0  mt-1  bg-light border px-0 tblExamSub">
+                    <!-- <h2 class="text-center">Active/De-Active User</h2><hr/> -->
+                    <table mat-table [dataSource]="GridExamSubjects" style="width: 100%;">
+                        <!-- Sr.No -->
+                        <ng-container matColumnDef="Sr.No">
+                            <th mat-header-cell *matHeaderCellDef class="py-0"> Sr. No. </th>
+                            <td mat-cell width="6%" *matCellDef="let element;let i=index"> {{i+1}} </td>
+                        </ng-container>
+                        <!-- Subject Code -->
+                        <ng-container matColumnDef="UnivSubCode">
+                            <th mat-header-cell *matHeaderCellDef> Subject Code </th>
+                            <td mat-cell width="8%" *matCellDef="let element"> {{element.UnivSubCode}} </td>
+                        </ng-container>
+                        <!-- Subject Description -->
+                        <ng-container matColumnDef="SubjectDesc">
+                            <th mat-header-cell *matHeaderCellDef> Subject Name </th>
+                            <td mat-cell width="17%" *matCellDef="let element"> {{element.SubjectDesc}} </td>
+                        </ng-container>
+                        <!-- ThPaperDesc -->
+                        <ng-container matColumnDef="ThPaperDesc">
+                            <th mat-header-cell *matHeaderCellDef> Paper Name </th>
+                            <td mat-cell width="30%" *matCellDef="let element"> {{element.ThPaperDesc}} </td>
+                        </ng-container>
+                        <!-- ThPaperNo -->
+                        <ng-container matColumnDef="ThPaperNo">
+                            <th mat-header-cell *matHeaderCellDef> Paper No.</th>
+                            <td mat-cell width="6%" *matCellDef="let element"> {{element.ThPaperNo}} </td>
+                        </ng-container>
+                        <!-- Min Marks -->
+                        <ng-container matColumnDef="MinMarks">
+                            <th mat-header-cell *matHeaderCellDef> Minimun Marks </th>
+                            <td mat-cell width="9%" *matCellDef="let element"> {{element.MinMarks}} </td>
+                        </ng-container>
+                        <!-- Max Marks -->
+                        <ng-container matColumnDef="MaxMarks">
+                            <th mat-header-cell *matHeaderCellDef> Maximun Marks </th>
+                            <td mat-cell width="9%" *matCellDef="let element"> {{element.MaxMarks}} </td>
+                        </ng-container>
+                        <!-- Amount Per Copy -->
+                        <ng-container matColumnDef="AmtPerCopy">
+                            <th mat-header-cell *matHeaderCellDef> Rate Per Copy</th>
+                            <td width="8%" mat-cell *matCellDef="let element">
+                                {{element.AmtPerCopy|currency:'INR':'symbol-narrow'}} </td>
+                        </ng-container>
+                        <!-- Edit -->
+                        <ng-container matColumnDef="Edit">
+                            <th mat-header-cell *matHeaderCellDef> Edit </th>
+                            <td width="5%" mat-cell *matCellDef="let element;let i=index;" (click)="EditSubject(element,i)">
+                                <button class="edit_pencil_icon" matSuffix mat-icon-button>
+                                    <mat-icon color="primary">border_color</mat-icon>
+                                </button>
+                            </td>
+                        </ng-container>
+                        <!-- Delete -->
+                        <ng-container matColumnDef="Delete">
+                            <th mat-header-cell *matHeaderCellDef> Delete </th>
+                            <td width="5%" mat-cell *matCellDef="let element;let i=index">
+                                <button class="edit_pencil_icon" matSuffix mat-icon-button (click)="DeleteSubject(i)">
+                                    <mat-icon color="warn">delete_forever</mat-icon>
+                                </button>
+                            </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true"
+                            style="height: 30px;background-color: aquamarine; font-weight: bold;"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;" style="height: 30px;"></tr>
+
+                        <tr class="mat-row" *matNoDataRow>
+                            <td class="mat-cell" colspan="10">No record found.</td>
+                        </tr>
+                    </table>
+                </div>
+                <!-- Buttons -->
+                <div class="row justify-content-end py-1">
+                    <div class="col-md-10 text-start pt-1">
+                        <span [ngClass]="msg[1]==0?'text-danger':'text-success'">{{msg[0]}}</span>
+                    </div>
+                    <!-- <div class="col-md-2  text-end">
+                        <button mat-raised-button color="lsgreen" (click)="downloadExcel()">Download Excel</button>
+                    </div> -->
+                    <div class="col-md-1  text-end">
+                        <button mat-raised-button color="lsgreen" (click)="SaveExamSubject(Frm)"
+                            [disabled]="dtExamSubjects==null || (dtExamSubjects!=null && dtExamSubjects.length==0)">Submit</button>
+                    </div>
+                    <div class="col-md-1 text-end">
+                        <button mat-raised-button color="warn" (click)="ClearForm(Frm);">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

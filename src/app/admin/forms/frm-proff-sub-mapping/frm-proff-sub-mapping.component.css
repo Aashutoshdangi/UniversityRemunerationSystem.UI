@@ -1,0 +1,60 @@
+.subject_mapping_area h3{
+    padding-top: 10px;
+}
+.subject_mapping_area hr{
+    margin-top: 6px;
+}
+.subject_mapping_area{
+    margin: 5px 16px 0px 16px;
+    padding: 0 20px;
+}
+.ng-star-inserted td{
+   vertical-align: middle; 
+}
+.add_remove_btn {
+    margin-top: 71px;
+    text-align: center;    
+  }
+  .add_remove_btn button{
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 10px !important;
+    padding: 0px 0px;
+  }
+  .mat-stroked-button{
+    line-height: 29px;
+  }
+
+  .ng-star-inserted[_ngcontent-noc-c206] td[_ngcontent-noc-c206] {
+    vertical-align: middle;
+    padding: 1px 5px;
+}
+
+.button_area{
+  display: flex;
+  float: right;
+}
+.button_area button{
+  margin: 6px;
+}
+
+.table tr td{
+  padding: 3px 10px;
+}
+
+
+.tbleProf{
+  height:330px;
+  overflow-y: auto;
+}
+.tbleProf::-webkit-scrollbar{
+  width: 5px;
+  border-radius: 5px;
+}
+.tbleProf::-webkit-scrollbar-track {
+  background: white; 
+}
+.tbleProf::-webkit-scrollbar-thumb {
+  background: lightseagreen;
+  border-radius: 5px;
+}

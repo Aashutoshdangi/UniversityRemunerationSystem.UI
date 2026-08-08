@@ -1,0 +1,115 @@
+<!-- Header Section Start -->
+<div class="row py-2 px-0" style="background-color:rgb(6, 190, 181);">
+    <div class="col-md-1 title text-white text-center" >
+        <img [src]="UnivLogo" class="img-fluid logo">   
+    </div>
+    <div class="col-md-4  text-white mt-1">
+        <div class="row">
+            <div class="col-md-12" style="font-weight: 500;font-size: 18px;">{{UnivName|titlecase}}</div>
+            <small class="col-md-12 ms-5" style="font-size: 14px;">({{session.AcademicSession}})</small>
+        </div>            
+    </div>
+    <div class="col-md-4 text-white pt-1 title header-center">
+        <div class="row">
+            <div class="col-md-12" style="font-weight: 500;">
+                University Remuneration System
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 ps-5 ">
+                <small class="mx-5" style="font-size:12px ;">({{session.UserType ? session.UserType :'Nodal'}} Login)</small>
+            </div>
+        </div>        
+    </div>
+    
+    <!-- <div class="col-md-2 text-white pt-1 header-center ps-5">
+        <div  class="col-md-12 "><small>Hi ! {{ (session.UserName.length>20?session.UserName.substring(0,20)+'..':session.UserName) ?  (session.UserName.length>20?session.UserName.substring(0,20)+'..':session.UserName):'Nodal'}}</small></div>   
+        <small class="col-md-12">{{curDateTime|date:'dd-MM-yyyy hh:mm:ss a'}}</small>
+    </div> -->
+    <div class="col-md-2 text-white pt-1 header-center ps-5">
+        <div class="col-md-12">
+            <small>
+                Hi !
+                {{
+                    (session.UserName && session.UserName.length > 0)
+                    ? (session.UserName.length > 20 ? session.UserName.substring(0, 20) + '..' : session.UserName)
+                    : (session.InChargeName ? (session.InChargeName.length > 20 ? session.InChargeName.substring(0, 20) + '..' : session.InChargeName) : 'Nodal')
+                }}
+            </small>
+        </div>
+        <small class="col-md-12">{{ curDateTime | date: 'dd-MM-yyyy hh:mm:ss a' }}</small>
+    </div>
+
+    <div class="col-md-1 pt-1">
+        <div class="row">  
+            
+            <!-- [matTooltip]="UserName+' ('+session.UserType+')'" -->
+            <div class="col-md-6 mt-1">
+                <span     [matTooltip]="UserName + ' (' + (session.UserType ? session.UserType : 'Nodal-InCharge') + ')'"  [matMenuTriggerFor]="menu" class="bg-secondary profile_icon" style="padding: 5px 10px;font-size: large;border-radius: 50%;font-weight: bold;color: white;cursor: pointer;">{{UserName.split(' ').length==3?UserName.split(' ')[0][0]+UserName.split(' ')[1][0]+UserName.split(' ')[2][0]:(UserName.split(' ').length==2?(UserName.split(' ')[0][0]+UserName.split(' ')[1][0]):UserName.split(' ')[0][0])}}</span>
+                <mat-menu #menu="matMenu" xPosition="before">
+                    <button *ngIf="session.UserTypeID===1" mat-menu-item (click)="profileSetting()">
+                        <mat-icon>settings</mat-icon>
+                        Profile Settings
+                    </button>
+                    <button *ngIf="session.UserTypeID===5" mat-menu-item (click)="GotoNodalRecieved()">
+                        <!-- <mat-icon> content_copy</mat-icon>file_copy --> 
+                        <mat-icon> file_copy</mat-icon>
+
+                         Status Bundles 
+                    </button>
+                    <button mat-menu-item (click)="changePassword()">  
+                        <mat-icon >key</mat-icon>                            
+                        Change password
+                    </button>
+                    <button mat-menu-item  (click)="logout()" >
+                        <mat-icon>logout</mat-icon> 
+                        Logout
+                    </button>
+                    
+                </mat-menu>
+            </div>
+            <div class="col-md-6 text-center">
+                <mat-icon class="homeIcom text-warning" matTooltip="Home" [routerLink]="homeLink"  routerLinkActive="active">home</mat-icon>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header Section End -->
+
+
+
+   
+<!-- NavBar Section Start -->
+<!-- <div class="row" *ngIf="session.UserTypeID!=4" hidden>
+    <div class="col-md-12">        
+        <nav mat-tab-nav-bar>
+            <a mat-tab-link
+                *ngFor="let link of navLinks|filter:'userType':UserTypeID"
+                [routerLink]="link.link"
+                routerLinkActive #rla="routerLinkActive"
+                [active]="rla.isActive">
+                {{link.label}}
+            </a>
+        </nav>               
+    </div>
+</div> -->
+<!-- NavBar Section End -->
+<div class="row px-0" style="width: 100%;">
+    <div class="col-md-2 px-0 mx-0  bg-light" *ngIf="session.UserTypeID==1" style="height: 595px;">
+        <app-side-menu class="px-0"></app-side-menu>
+    </div>
+    <div [ngClass]="session.UserTypeID==1?'col-md-10':'col-md-12'" class="px-0">
+        <!-- Main Content Section Start -->
+        <div style="z-index:1; position:relative; max-height: 390px;height:100%;">
+            <div class="row m-0">
+                <div class="col-md-12 pe-0">
+                    <router-outlet></router-outlet>
+                </div>
+                <div class="dashboard_bg_logo" [ngStyle]="{'background-image':'url('+UnivLogo+')'}">
+                    <!-- <img src="http://52.172.217.244/UniversityExam/Logo/0_BU_logo.jpg" /> -->
+                </div>
+            </div>
+        </div>
+        <!-- Main Content Section End -->
+    </div>
+</div>

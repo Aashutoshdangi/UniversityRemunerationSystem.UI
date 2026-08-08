@@ -1,0 +1,261 @@
+<!-- Create User Sesction Start -->
+<div class="row mx-0" style="width: 100%;">
+    <div class="col-md-10 mx-auto pb-1 mt-3 px-0 border user_section_form">
+        <h3 class="text-center bg-lsgreen py-0"><mat-icon class="align-middle">person_add_alt</mat-icon>&nbsp;&nbsp; Create User</h3>
+        <form [formGroup]="frmUser" (submit)="SaveUser()" novalidate ><!-- #userFrm="ngForm"  (submit)="userFrm.invalid?false:SaveUser(userFrm);"-->
+        <div class="row mx-2">
+           <div class="col-md-3">
+                <div class="usertype">
+                <mat-form-field class="full-width input_padding">
+                    <mat-label>User Type</mat-label>                    
+                    <mat-select (selectionChange)="filterUserType($event)" required formControlName="UserTypeID">
+                        <mat-option *ngFor="let type of TblUserType" [value]="type.UserTypeID">
+                            {{type.UserType}}
+                        </mat-option>
+                    </mat-select>                   
+                    <mat-error *ngIf="frm['UserTypeID']?.touched && frm['UserTypeID'].errors">Required !!</mat-error>
+                </mat-form-field>
+            </div>
+            </div>
+            <div class="col-md-3">
+                <mat-form-field class="full-width input_padding">
+                    <mat-label>{{frm['UserTypeID'].value==4?'Professor':frm['UserTypeID'].value==3?'Accountant':frm['UserTypeID'].value==2?'MIS':'User'}} Name </mat-label>
+                    <input type="text" matInput formControlName="UserName" pattern="^(?! ).[a-zA-Z ./]*$" (blur)="toUppper('UserName')" maxlength="90" autocomplete="off"
+                        required="required">
+                    <mat-error *ngIf="frm['UserName'].touched && frm['UserName'].hasError('required')">Required !!</mat-error>
+                    <mat-error *ngIf="frm['UserName'].touched && frm['UserName'].hasError('pattern')">Only Alphabets,/,dot(.) and space allowed !!</mat-error>
+                    <mat-error *ngIf="frm['UserName'].touched && frm['UserName'].hasError('maxlength')">Maximum 90 characters Allowed !!</mat-error>
+                </mat-form-field>
+            </div>
+        <!-- </div> -->
+        <!-- <div class="row mx-2"> -->
+            <div class="col-md-3">
+                <mat-form-field class="full-width input_padding">
+                    <mat-label>Email Id(Login ID)</mat-label>
+                    <input type="text" matInput formControlName="LoginID" (blur)="toUppper('LoginID')"
+                        pattern="\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$" maxlength="90"
+                        required="required" autocomplete="off" >
+                        <mat-error *ngIf="frm['LoginID'].touched && frm['LoginID'].hasError('required')">Required !!</mat-error>
+                        <mat-error *ngIf="frm['LoginID'].touched && frm['LoginID'].hasError('pattern')">Invalid email id !!</mat-error>
+                        <mat-error *ngIf="frm['LoginID'].touched && frm['LoginID'].hasError('maxlength')">Maximum 90 characters Allowed !!</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-md-3">
+                <mat-form-field class="full-width input_padding">
+                    <mat-label >Mobile No.</mat-label>
+                    <span matPrefix>+91 &nbsp;</span>
+                    <input type="text" matInput formControlName="MobileNo"
+                        pattern="^[5-9]\d{9}$" maxlength="10"
+                        autocomplete="off"
+                        required="required" (keypress)="preventInvalidKey($event,'[0-9]')">
+                        <mat-error *ngIf="frm['MobileNo'].touched && frm['MobileNo'].hasError('required')">Required !!</mat-error>
+                        <mat-error *ngIf="frm['MobileNo'].touched && frm['MobileNo'].hasError('pattern')"> Invalid mobile number !!</mat-error>
+                        <mat-error *ngIf="frm['MobileNo'].touched && frm['MobileNo'].hasError('maxlength')">Maximum 10 characters Allowed !!</mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row mx-2 py-0" >
+            <div class="col-md-3" hidden>
+                <mat-form-field class="full-width input_padding" >
+                    <mat-label >Alternate Mobile No.</mat-label>
+                    <span matPrefix>+91 &nbsp;</span>
+                    <input type="text" matInput formControlName="AltMobileNo"   
+                        pattern="^[6789]\d{9}$" maxlength="10"
+                        autocomplete="off"
+                        (keypress)="preventInvalidKey($event,'[0-9]')">
+                        <mat-hint class="text-danger" *ngIf="frm['AltMobileNo'].touched && frm['AltMobileNo'].hasError('required')">Required !!</mat-hint>
+                        <mat-error *ngIf="frm['AltMobileNo'].touched && frm['AltMobileNo'].hasError('pattern')"> Invalid Alternate mobile number !!</mat-error>
+                        <mat-error *ngIf="frm['AltMobileNo'].touched && frm['AltMobileNo'].hasError('maxlength')">Maximum 10 characters Allowed !!</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-md-2" *ngIf="frm['UserTypeID'].value==4">
+                <mat-form-field class="full-width" >
+                    <mat-label >Account No.</mat-label>
+                    <!-- <span matPrefix>+91 &nbsp;</span> -->
+                    <input type="text" matInput formControlName="AccountNo" 
+                        pattern="^[1-9].[0-9]{10,24}$" maxlength="24"
+                        autocomplete="off"
+                        (keypress)="preventInvalidKey($event,'[0-9]')" required ><!--[required]="frm['UserTypeID'].value==4?true:false"-->
+                        <mat-error *ngIf="frm['AccountNo'].touched && frm['AccountNo'].hasError('required')">Required !!</mat-error>
+                        <mat-error *ngIf="frm['AccountNo'].touched && frm['AccountNo'].hasError('pattern')"> Invalid Account No. !!</mat-error>
+                        <mat-error *ngIf="frm['AccountNo'].touched && frm['AccountNo'].hasError('maxlength')">Maximum 12 characters Allowed !!</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-md-2" *ngIf="frm['UserTypeID'].value==4">
+                <mat-form-field class="full-width" >
+                    <mat-label >IFSC Code</mat-label>
+                    <!-- <span matPrefix>+91 &nbsp;</span> -->
+                    <input type="text" matInput formControlName="IFSCCode"  (blur)="toUppper('IFSCCode')"
+                        pattern="^[A-Z0-9a-z]{11}$" maxlength="11"
+                        autocomplete="off"
+                        (keypress)="preventInvalidKey($event,'[A-Z0-9a-z]')"  required><!--[required]="frm['UserTypeID'].value==4?true:false"-->
+                        <mat-error *ngIf="frm['IFSCCode'].touched && frm['IFSCCode'].hasError('required')">Required !!</mat-error>
+                        <mat-error *ngIf="frm['IFSCCode'].touched && frm['IFSCCode'].hasError('pattern')"> Invalid IFSC Code !!</mat-error>
+                        <mat-error *ngIf="frm['IFSCCode'].touched && frm['IFSCCode'].hasError('maxlength')">Maximum 11 characters Allowed !!</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-md-3" *ngIf="frm['UserTypeID'].value==4">
+                <mat-form-field class="full-width">
+                    <mat-label >Bank Name</mat-label>
+                    <!-- <span matPrefix>+91 &nbsp;</span> -->
+                    <input type="text" matInput formControlName="BankName"  (blur)="toUppper('BankName')"
+                        pattern="^[A-Za-z0-9 ]*$" maxlength="75"
+                        autocomplete="off"
+                        (keypress)="preventInvalidKey($event,'[A-Za-z0-9 ]')"  required><!--[required]="frm['UserTypeID'].value==4?true:false"-->
+                        <mat-error class="text-danger" *ngIf="frm['BankName'].touched && frm['BankName'].hasError('required')">Required !!</mat-error>
+                        <mat-error class="text-danger" *ngIf="frm['BankName'].touched && frm['BankName'].hasError('pattern')"> Invalid Bank Name number !!</mat-error>
+                        <mat-error *ngIf="frm['BankName'].touched && frm['BankName'].hasError('maxlength')">Maximum 75 characters Allowed !!</mat-error>
+                </mat-form-field>
+            </div>
+        <!-- </div> -->
+        <!-- <div class="row mx-0 py-0"> -->
+            <div [ngClass]="'col-md-5'"  *ngIf="frm['UserTypeID'].value==4"> <!--col-md-9  [ngClass]="frm.UserTypeID.value==4?'col-md-5':'col-md-6'-->
+                <mat-form-field class="full-width" >
+                    <mat-label>Communication Address</mat-label>
+                    <input type="text" matInput formControlName="Address" 
+                        maxlength="145" 
+                        autocomplete="off" required
+                       ><!-- [required]="frm['UserTypeID'].value==4?true:false"-->
+                    <mat-error *ngIf="frm['Address'].touched && frm['Address'].hasError('required')">Required !!</mat-error>
+                    <mat-error *ngIf="frm['Address'].touched && frm['Address'].hasError('minlength')">Minimum 10 characters required !!</mat-error>
+                    <mat-error *ngIf="frm['Address'].touched && frm['Address'].hasError('maxlength')">Maximum 145 characters allowed !!</mat-error>                    
+                </mat-form-field>
+            </div>
+        
+            <div [ngClass]="'col-md-5'"  *ngIf="frm['UserTypeID'].value==4">
+                <mat-form-field class="full-width" >
+                    <mat-label>Faculty</mat-label>
+                    <mat-select  (selectionChange)="filterSubjectType($event)"  required formControlName="Faculty">
+                        <mat-option *ngFor="let type of TblFacultyType" [value]="type.Faculty">{{type.Faculty}}
+                        </mat-option>
+                    </mat-select>  
+                    <mat-error *ngIf="frm['Faculty'].touched && frm['Faculty'].hasError('required')">Required !!</mat-error>
+
+                   
+                </mat-form-field>
+            </div>
+            <div [ngClass]="'col-md-5'"  *ngIf="frm['UserTypeID'].value==4">
+                <mat-form-field class="full-width" >
+                    <mat-label>Subject</mat-label>
+                    <mat-select  required formControlName="Subject">
+                        <mat-option *ngFor="let type of TblSubjectType" [value]="type.Subject">{{type.Subject}}
+                        </mat-option>
+                    </mat-select>  
+                      
+                </mat-form-field>
+            </div>
+            <div class="col-md-5" *ngIf="frm['UserTypeID'].value==4">                
+                <button mat-raised-button color="accent"  (click)="downloadExcel()"><mat-icon matTooltip="Download Excel File Structure">download</mat-icon></button>
+               <button mat-raised-button matTooltip="Import Excel File."  color="primary"  >Import</button>  
+                
+            </div>
+        </div>
+        <div class="row mx-2">
+            <div class="col-md-9">
+                {{msg[0]}}
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="row-flex">
+                    <div class="col-md-61">
+                        <button mat-raised-button color="lsgreen" type="submit" class="w-75 submit_btn me-2"  [disabled]="frmUser.invalid" >{{isEdit?'Update':'Submit'}}</button>
+                    </div>
+                    <div class="col-md-61">
+                        <button type="button"  mat-raised-button color="warn" class="w-50" (click)="clearForm();txtsearch.value=''" >Clear</button>
+                    </div>                    
+                </div>
+            </div>
+        </div>
+    </form>
+    </div>
+</div>
+<!-- Create User Sesction End -->
+
+<!-- Grid Section Start -->
+<div class="row mx-0">
+    <div class="col-md-10 mx-auto px-0  mt-4  bg-light border">
+        <!-- <h3 class="text-center  bg-lsgreen mb-1  py-0"><mat-icon class="align-middle">people_alt</mat-icon> &nbsp;Existing Users</h3> -->
+        <div class="row bg-lsgreen mx-0 mb-3 text-end">
+            <div class="col-md-7 user_icon"><mat-icon class="align-middle align-end">people_alt</mat-icon> &nbsp; <span>Existing Users</span></div>
+            <div class="col-md-5">
+                <!-- <mat-form-field class="small" appearance="outline" style="font-size: 10px;"  > -->
+                    <!-- <mat-label>Search</mat-label> -->
+                    <input type="text" #txtsearch class="form-control search_bar form-control-sm w-50" (keyup)="applyFilter($event)" placeholder="Search..">
+                <!-- </mat-form-field> -->
+            </div>
+        </div>
+        <div class="row mx-2">
+            <div class="col-md 12 tbl-scroll px-0 mx-2" [ngClass]="frm['UserTypeID'].value==4?'tblProf':'tblUser'">       
+            <table mat-table [dataSource]="TblUsers" style="width: 100%;" >
+            <!-- UserID Column -->
+            <ng-container matColumnDef="SN." >
+                <th  mat-header-cell *matHeaderCellDef > SN. </th>
+                <td mat-cell  width="6%" *matCellDef="let element;let i=index" > {{i+1}} </td>
+            </ng-container>
+            <!-- UserName Column -->
+            <ng-container matColumnDef="UserName" >
+                <th mat-header-cell *matHeaderCellDef> User Name </th>
+                <td mat-cell width="22%" *matCellDef="let element"> {{element.UserName}} </td>
+            </ng-container>
+            <!-- UserType Column -->
+            <ng-container matColumnDef="UserType">
+                <th mat-header-cell *matHeaderCellDef> User Type </th>
+                <td mat-cell  width="11%" *matCellDef="let element"> {{element.UserType}} </td>
+            </ng-container>
+            <!-- MobileNo Column -->
+            <ng-container matColumnDef="MobileNo">
+                <th mat-header-cell *matHeaderCellDef> Mobile No. </th>
+                <td mat-cell width="11%" *matCellDef="let element"> {{element.MobileNo}} </td>
+            </ng-container>           
+             <ng-container matColumnDef="LoginID">
+                <th mat-header-cell *matHeaderCellDef> Email ID </th>
+                <td mat-cell  width="20%" *matCellDef="let element"> {{element.LoginID}} </td>
+            </ng-container>
+             <!-- Show Password -->
+             <ng-container matColumnDef="LoginPassword">
+                <th mat-header-cell *matHeaderCellDef> Password </th>
+                <td mat-cell width="7%" *matCellDef="let element">
+                    <button class="edit_pencil_icon" matSuffix mat-icon-button>
+                        <mat-icon class="text-success" (click)="ShowPassword(element.LoginPassword);txtsearch.value=''">visibility</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+            <!-- Reset Password -->
+            <ng-container matColumnDef="ResetPass">
+                <th mat-header-cell *matHeaderCellDef> Reset </th>
+                <td mat-cell width="4%" *matCellDef="let element">
+                    <button class="edit_pencil_icon" matSuffix mat-icon-button (click)="ResetPassword(element.UserID);txtsearch.value=''">
+                        <mat-icon class="text-success">lock_reset</mat-icon>
+                    </button>                    
+                </td>
+            </ng-container>
+            <!-- Active/Deactive Column -->
+            <ng-container matColumnDef="Active">
+                <th mat-header-cell *matHeaderCellDef> Active/Deactive </th>
+                <td mat-cell align="center" width="10%" *matCellDef="let element">                   
+                    <button class="edit_pencil_icon" matSuffix mat-icon-button (click)="ActiveDeactiveUser(element);txtsearch.value=''">
+                        <mat-icon [class]="element.IsActive?'activeUser':'inactiveUser'">{{element.IsActive?'toggle_on':'toggle_off'}}</mat-icon>
+                      </button>                    
+                </td>
+            </ng-container>
+             <!-- Edit User-->
+             <ng-container matColumnDef="Edit">
+                <th mat-header-cell *matHeaderCellDef> Edit </th>
+                <td mat-cell width="6%" *matCellDef="let element;let i=index;" > <!--(click)="EditSubject(element,i)"-->
+                    <button matSuffix mat-icon-button (click)="EditUser(element,i);txtsearch.value=''" class="edit_pencil_icon">
+                        <mat-icon color="primary">border_color</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true" style="height: 30px;" ></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;" [ngClass]="UserID==row.UserID?'row-selected':''" style="height: 30px;"></tr>
+            <tr class="mat-row" style="height: 30px;" *matNoDataRow>
+                <td class="mat-cell" colspan="10">No record found</td>
+            </tr>
+        </table>
+        <!-- <mat-paginator [pageSizeOptions]="[7,15,20]" showFirstLastButtons aria-label="Select page of periodic elements">
+        </mat-paginator> -->
+    </div>
+</div>
+    </div>
+</div>
+<!-- Grid Section End -->
